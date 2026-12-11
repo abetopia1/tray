@@ -6,14 +6,16 @@ field, so the readout cannot introduce a claim the records do not hold.
 
 from pathlib import Path
 
-from .env import effective_caps, load_env, run_path
+from .env import bundle_state, effective_caps, load_env, run_path
 from .plaud import load_snapshots
 from .reconcile import coverage, read_pass
 from .util import MxError, fmt_ms, now_iso, read_json, read_jsonl, scan_secrets, write_json, write_text
-from .validate import cell_evidence
+from .validate import cell_evidence, review_fields
 
 TYPE_LABEL = {"action": "Action", "decision": "Decision", "question": "Open question", "issue": "Issue",
               "dependency": "Dependency", "milestone": "Milestone"}
+PLURAL = {"action": "Actions", "decision": "Decisions", "question": "Open questions", "issue": "Issues",
+          "dependency": "Dependencies", "milestone": "Milestones"}
 MAIN_FIELD = {"action": "deliverable", "decision": "decision", "question": "question", "issue": "issue",
               "dependency": "dependency", "milestone": "claim"}
 MANAGER_LIMIT = 3
@@ -106,22 +108,30 @@ def build_review_queue(run, doc, disp, snaps):
     for record in doc["records"]:
         rid, look = record["id"], _first_ref(doc, snaps, record)
         review = record.get("review") or {}
+        queued = set()
         for name, cell in record["fields"].items():
             unknown = cell.get("unknown")
             if unknown:
+                queued.add(name)
                 firm = record["type"] == "action" and _val(record, "speech_act") in ("commitment", "assignment")
                 add("high" if firm or name == "authority" else "medium", rid, name,
                     f"{TYPE_LABEL[record['type']]} {rid}: {name} is unknown. {unknown['why']}",
                     unknown["resolve_with"], unknown["look_at"])
             support = cell.get("support") or {}
             if support.get("verdict") == "partial":
+                queued.add(name)
                 add("high", rid, name, f"{rid}.{name}: the evidence supports this only in part. {support.get('note', '')}".strip(),
                     "Read the cited turn and its neighbors.", look)
         for date in record.get("dates") or []:
             support = date.get("support") or {}
             if support.get("verdict") == "partial":
+                queued |= {"dates", f"dates:{date['role']}"}
                 add("high", rid, f"dates:{date['role']}", f"{rid} {date['role']} date {date['original']!r}: the evidence "
                     f"supports this only in part. {support.get('note', '')}".strip(), "Read the cited turn and its neighbors.", look)
+        noted = [name for name in review_fields(record) if name not in queued]
+        if review.get("state") == "unresolved_field" and review.get("note") and noted:
+            add("medium", rid, ",".join(noted), f"{rid}: {', '.join(noted)} held for review. {review['note']}",
+                "Read the cited turn and its neighbors.", look)
         if review.get("state") == "conflicting_evidence":
             add("high", rid, ",".join(review.get("fields") or []), f"{rid}: the meeting left conflicting statements. {review.get('note', '')}".strip(),
                 "A decision from the people who disagreed, or the authoritative source.", look)
@@ -148,7 +158,8 @@ def build_review_queue(run, doc, disp, snaps):
                 "Confirm it does not belong in the record.", row["note"])
     for row in disp["lints"]:
         if row["verdict"] == "stands":
-            add("low", row["id"].split(":")[2], row["id"].split(":")[1], f"A support warning was overruled: {row['note']}",
+            parts = row["id"].split(":")
+            add("low", parts[2], parts[3] if len(parts) > 3 else None, f"A support warning was overruled: {row['note']}",
                 "Read the cited turn.", row["id"])
     for check_id, check in (doc.get("source_checks") or {}).items():
         if check["agrees"] == "no":
@@ -249,6 +260,7 @@ def render(run, published=False):
         "times": times, "coverage": cov, "checks": run["checks"],
         "speakers": doc.get("speakers", {}), "evidence": doc["evidence"], "records": doc["records"],
         "changes": doc.get("changes", []), "source_checks": doc.get("source_checks", {}),
+        "notes": doc.get("notes", []), "rendered_with": _rendered_with(),
         "dispositions": disp, "stage_benefit": final.get("stage_benefit"),
         "review_queue": queue, "corrections": corrections, "history": history, "usage": usage,
     }
@@ -270,6 +282,11 @@ def render(run, published=False):
         write_text(dest / f"meeting_audit_{run['run_id']}.md", audit)
         result["published"] = str(target)
     return result
+
+
+def _rendered_with():
+    state = bundle_state()
+    return {"bundle_version": state["bundle_version"], "hash": state["hash"]}
 
 
 def _manager(run, env, doc, snaps, queue, order, cov, times):
@@ -319,6 +336,8 @@ def _manager(run, env, doc, snaps, queue, order, cov, times):
             detail = f"{change.get('before')!r} to {change.get('after')!r}" if change["type"] != "unresolved_conflict" else \
                 " versus ".join(repr(c["value"]) for c in change.get("competing", []))
             lines.append(f"- {wording[change['type']]}: {change['target']} {', '.join(change['fields'])}: {detail}.")
+    if doc.get("notes"):
+        lines += ["", "## Reviewer notes", "", f"- The reconciler left {len(doc['notes'])} note(s) about this recording. They are in the audit record."]
     lines += ["", "## Counts", "", "| Type | Total | Held for review |", "|---|---|---|"]
     for rtype, label in TYPE_LABEL.items():
         subset = [r for r in records if r["type"] == rtype]
@@ -343,8 +362,11 @@ def _audit(run, env, doc, disp, snaps, queue, cov, times, usage, corrections, hi
          f"- Configuration bundle: {run['bundle']['bundle_version']} ({run['bundle']['hash']}); model: {run.get('model') or 'not recorded'}",
          f"- Manifest: {run['manifest'].get('hash')} frozen {run['manifest'].get('frozen_at')}; scope: {run['manifest'].get('retrieval_scope')}",
          f"- Status as of: meeting end. Tracker as of: {times['tracker_as_of'] or 'no tracker was read'}.",
-         f"- Rerun reason: {run.get('reason') or 'first run for this source and configuration'}", "",
-         "## Sources", "", "| Alias | Recording | Representation | Fingerprint | Retrieved | Fidelity | Binding evidence |", "|---|---|---|---|---|---|---|"]
+         f"- Rerun reason: {run.get('reason') or 'first run for this source and configuration'}"]
+    rendered = _rendered_with()
+    if rendered["hash"] != run["bundle"]["hash"]:
+        L.append(f"- Rendered with bundle {rendered['bundle_version']} ({rendered['hash']}), which differs from the bundle the run started with.")
+    L += ["", "## Sources", "", "| Alias | Recording | Representation | Fingerprint | Retrieved | Fidelity | Binding evidence |", "|---|---|---|---|---|---|---|"]
     for alias, snap in sorted(snaps.items()):
         meta = snap["snapshot"]
         binding = run["bindings"].get(meta["recording_id"], {})
@@ -362,15 +384,18 @@ def _audit(run, env, doc, disp, snaps, queue, cov, times, usage, corrections, hi
         L.append(f"- Recording completeness {alias}: {cov['recording_completeness'][alias]}")
         L.append(f"- Extraction {alias}: {cov['extraction'].get(alias)}")
     if doc.get("speakers"):
-        L += ["", "## Speakers (labels are local to each recording)", "", "| Recording | Label | Person | Basis |", "|---|---|---|---|"]
+        L += ["", "## Speakers (labels are local to each recording)", "", "| Recording | Label | Person | Basis | Note |", "|---|---|---|---|---|"]
         for alias, labels in sorted(doc["speakers"].items()):
             for label, entry in sorted(labels.items()):
-                L.append(f"| {alias} | {label} | {entry.get('person') or 'not identified'} | {entry['basis']} |")
+                L.append(f"| {alias} | {label} | {entry.get('person') or 'not identified'} | {entry['basis']} | {entry.get('note') or ''} |")
+    if doc.get("notes"):
+        L += ["", f"## Reviewer notes ({len(doc['notes'])})", "", "Free text from the passes and the reconciler. A note is not a validated field.", ""]
+        L += [f"- {note}" for note in doc["notes"]]
     for rtype, label in TYPE_LABEL.items():
         subset = [r for r in doc["records"] if r["type"] == rtype]
         if not subset:
             continue
-        L += ["", f"## {label}s ({len(subset)})"]
+        L += ["", f"## {PLURAL[rtype]} ({len(subset)})"]
         for record in subset:
             L += ["", f"### {record['id']}: {record['statement']}", ""]
             if record.get("parent") or record.get("group"):
@@ -382,6 +407,8 @@ def _audit(run, env, doc, disp, snaps, queue, cov, times, usage, corrections, hi
                 L.append(f"- Project relevance: {scope['project_relevant']} ({scope['basis']})")
             review = record.get("review") or {"state": "ready_for_review"}
             L.append(f"- Review state: {review['state']}" + (f" on {review.get('fields')}" if review.get("fields") else ""))
+            if review.get("note"):
+                L.append(f"- Review note: {review['note']}")
             L += ["", "| Field | Value | Basis | Support | Evidence |", "|---|---|---|---|---|"]
             for name, cell in record["fields"].items():
                 value = cell.get("value")
@@ -393,6 +420,8 @@ def _audit(run, env, doc, disp, snaps, queue, cov, times, usage, corrections, hi
                 sup = support.get("verdict", "")
                 if support.get("risk", "none") != "none":
                     sup += f" (risk: {support['risk']})"
+                if support.get("note"):
+                    sup += f": {support['note']}"
                 evs = "<br>".join(_ref(doc, snaps, e) for e in cell_evidence(cell))
                 if cell.get("unknown"):
                     u = cell["unknown"]

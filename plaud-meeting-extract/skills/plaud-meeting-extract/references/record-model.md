@@ -118,6 +118,9 @@ Rules the checker applies:
 | Only a role was named | null | `role_only` | `unknown`, with the role in `note` |
 | Nobody was named | null | `unknown` | `unknown` |
 
+A null owner takes basis `not_stated`, whatever its identity. The speaker
+label and the `unknown` object say what is missing.
+
 A role, a team or "someone" is not a named owner.
 
 ### Inquiry and outcome

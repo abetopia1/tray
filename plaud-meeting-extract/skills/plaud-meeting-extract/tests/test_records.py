@@ -8,7 +8,7 @@ from pathlib import Path
 from support import REC, Workspace, page
 from mxlib import plaud as P
 from mxlib import validate as V
-from mxlib.util import read_json
+from mxlib.util import read_json, write_json
 
 
 def cell(value, *evidence, **extra):
@@ -326,6 +326,43 @@ class Final(Workspace):
         self.record(self.doc, "Q-001")["statement"] = "An edit made after the final check."
         self.write_final(self.run_, self.doc)
         self.assertEqual(self.mx("render", "--run", self.run_["_dir"])[0], 2)
+
+    def test_a_pass_edited_after_seeding_is_caught(self):
+        path = Path(self.run_["_dir"]) / "passes" / "draft.json"
+        draft = read_json(path)
+        draft["notes"] = ["A late edit to the draft."]
+        write_json(path, draft)
+        self.expect("PASS_CHANGED")
+        self.assertEqual(self.mx("reconcile-prepare", "--run", self.run_["_dir"])[0], 0)
+        self.assertEqual(self.codes(), (0, set()))
+
+    def test_reviewer_notes_reach_the_outputs(self):
+        self.doc["notes"] = ["The recording starts mid-topic."]
+        record = self.record(self.doc, "Q-001")
+        record["review"] = {"state": "unresolved_field", "fields": ["answer_state"], "note": "A cut-off reply follows the question."}
+        self.assertEqual(self.codes(), (0, set()))
+        self.assertEqual(self.mx("render", "--run", self.run_["_dir"])[0], 0)
+        out = Path(self.run_["_dir"]) / "out"
+        evidence = read_json(out / "evidence_record.json")
+        self.assertEqual(evidence["notes"], ["The recording starts mid-topic."])
+        self.assertIn("hash", evidence["rendered_with"])
+        audit = (out / "audit_record.md").read_text(encoding="utf-8")
+        self.assertIn("The recording starts mid-topic.", audit)
+        self.assertIn("Review note: A cut-off reply follows the question.", audit)
+        self.assertIn("1 note(s)", (out / "manager_readout.md").read_text(encoding="utf-8"))
+        held = [q for q in evidence["review_queue"] if q["target"] == "Q-001" and q["field"] == "answer_state"]
+        self.assertEqual(len(held), 1)
+        self.assertIn("A cut-off reply follows the question.", held[0]["question"])
+
+    def test_a_partial_field_is_queued_once(self):
+        self.assertEqual(self.codes(), (0, set()))
+        self.assertEqual(self.mx("render", "--run", self.run_["_dir"])[0], 0)
+        queue = read_json(Path(self.run_["_dir"]) / "out" / "review_queue.json")
+        for record in self.doc["records"]:
+            review = record.get("review") or {}
+            for name in review.get("fields") or []:
+                hits = [q for q in queue if q["target"] == record["id"] and name.split(".")[-1] in (q["field"] or "").split(",")]
+                self.assertLessEqual(len([q for q in hits if "held for review" in q["question"]]), 1)
 
 
 SEGMENTS = [

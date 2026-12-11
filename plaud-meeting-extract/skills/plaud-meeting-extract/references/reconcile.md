@@ -16,6 +16,15 @@ proves that a quote exists. Only a reader can say what it supports.
 
 Read `references/record-model.md` before editing `records.json`.
 
+`reconcile-prepare` records a hash of each pass in `candidates.json`. If a
+pass file changes afterwards, `validate final` fails with `PASS_CHANGED`.
+Carry the change into `records.json`, then run `reconcile-prepare` again. It
+never overwrites `records.json` or `dispositions.json`.
+
+A string in the document's `notes` list reaches the audit record and the
+evidence record as free text. A `review.note` on a record held as
+`unresolved_field` reaches the review queue.
+
 ## Order of work
 
 1. Rule on every inventory item.
@@ -57,7 +66,14 @@ wrong. Fix its state, then use `already_represented`.
 
 ## 3. Support verdicts
 
-Every cell and date with evidence gets `support`.
+Every cell and date with evidence gets `support`. It sits inside the cell or
+the date, beside `evidence`.
+
+```json
+"owner": {"value": "Sam", "basis": "transcript", "evidence": ["E4"],
+          "support": {"verdict": "partial", "risk": "none",
+                      "note": "The speaker says we and names nobody."}}
+```
 
 | `verdict` | Meaning | Consequence |
 |---|---|---|
@@ -92,7 +108,19 @@ name makes a candidate only beside another shared term, a date word or a
 correction word such as "actually" or "moved". The search finds shared words
 and nothing else, so read the turns after each record yourself as well.
 
-Rule on each one in `dispositions.later_mentions`.
+Rule on each one in `dispositions.later_mentions`. The four lists in
+`dispositions.json` have these row shapes.
+
+```json
+{
+  "inventory": [{"id": "U-001", "disposition": "already_represented", "records": ["A-002"], "note": "Held open as a request."}],
+  "removed": [{"id": "A-007", "reason": "merged_into", "records": ["A-003"], "note": "Same deliverable."}],
+  "later_mentions": [{"id": "LM:A-002:R1:T0041", "verdict": "no_change", "note": "Repeats the topic."}],
+  "lints": [{"id": "LINT:HEDGED:A-004:execution", "verdict": "stands", "note": "The hedge is about timing."}]
+}
+```
+
+Copy each `id` from `review_items.json`.
 
 | `verdict` | Meaning |
 |---|---|

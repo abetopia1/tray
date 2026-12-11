@@ -6,7 +6,7 @@ from collections import Counter
 from . import schema
 from .env import effective_caps, run_path, save_run, set_check
 from .plaud import load_snapshots
-from .util import MxError, read_json, read_jsonl, write_json
+from .util import MxError, canonical, read_json, read_jsonl, sha256_text, write_json
 from .validate import Report, cell_evidence, record_evidence, validate_records
 
 STOP = set("""a about above after again all also am an and any are as at be because been before being below between both but by can
@@ -88,6 +88,10 @@ def check_chunks(run, doc, rep, name):
                     "Read every chunk, then list it.")
 
 
+def _pass_hash(doc):
+    return sha256_text(canonical(doc))[:16]
+
+
 def prepare(run):
     """Compare the two passes and seed the files the reconciler edits."""
     inventory, draft = read_pass(run, "inventory"), read_pass(run, "draft")
@@ -106,7 +110,8 @@ def prepare(run):
     draft_only = [rid for rid, turns in record_turns.items() if not (turns & inv_turns)]
     out = {"schema": "mx.candidates/1", "run_id": run["run_id"], "inventory_links": links,
            "inventory_without_draft_match": unlinked, "draft_without_inventory_match": draft_only,
-           "note": "Links come from shared cited turns. They are candidates. A shared turn does not prove the same item."}
+           "note": "Links come from shared cited turns. They are candidates. A shared turn does not prove the same item.",
+           "pass_hashes": {"inventory": _pass_hash(inventory), "draft": _pass_hash(draft)}}
     folder = run_path(run, "reconcile")
     folder.mkdir(exist_ok=True)
     write_json(folder / "candidates.json", out)
@@ -183,6 +188,11 @@ def check_final(run, corrections=None):
     snaps = load_snapshots(run, representation="transaction") or load_snapshots(run)
 
     rep = validate_records(run, doc, "final", corrections)
+    compared = read_json(folder / "candidates.json", default={}).get("pass_hashes") or {}
+    for name, current in (("inventory", inventory), ("draft", draft)):
+        if compared.get(name) not in (None, _pass_hash(current)):
+            rep.err("PASS_CHANGED", f"passes/{name}.json", "this pass changed after reconcile-prepare compared the passes. "
+                    "Carry the change into records.json, then run reconcile-prepare again.")
     for problem in schema.validate(disp, "dispositions"):
         rep.err("SCHEMA", "dispositions" + problem.split(":")[0][1:], problem)
     structural = bool(rep.errors) and any(e["code"] == "SCHEMA" for e in rep.errors)
@@ -225,7 +235,6 @@ def check_final(run, corrections=None):
 
 
 def _doc_hash(doc, disp):
-    from .util import canonical, sha256_text
     return sha256_text(canonical(doc) + canonical(disp))[:16]
 
 
