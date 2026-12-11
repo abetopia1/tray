@@ -16,7 +16,7 @@ so the rules below are also the checker's rules.
 | `evidence` | The evidence table. Keys are `E1`, `E2` and so on |
 | `records` | The records |
 | `changes` | Change events on records |
-| `notes` | Free text for the reviewer. Optional |
+| `notes` | A list of strings for the reviewer, for example `["The recording ends mid-sentence."]`. Optional |
 
 Unknown keys are rejected.
 

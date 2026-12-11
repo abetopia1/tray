@@ -1,6 +1,6 @@
 {
   "bundle_version": "1.0.0",
-  "hash": "d23bbaad35ee9645",
+  "hash": "d01a4a9451aceda7",
   "components": {
     "core_instructions": {
       "version": "1.0.0",
@@ -8,7 +8,7 @@
     },
     "prompts": {
       "version": "1.0.0",
-      "hash": "1fb14b8b046ef3a5"
+      "hash": "2c4d842571b445ca"
     },
     "domain_profiles": {
       "version": "1.0.0",
