@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_scope_employer_vs_project_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:37f52affe651c3c158bef983fd6d457458a4fab286af1191e4b2598761ff61c8",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_scope_employer_vs_project_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Tomas here. Joy?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_scope_employer_vs_project_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Joy here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_scope_employer_vs_project_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Before the rollout items, on the loyalty app relaunch, I'll send marketing the new banner sizes.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_scope_employer_vs_project_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Okay, that's the other project.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_scope_employer_vs_project_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Right. On the rollout, I'll submit the Maple Ridge network order by Thursday.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_scope_employer_vs_project_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Good.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

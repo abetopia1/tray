@@ -1,0 +1,54 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-03-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-joy",
+      "name": "Joy Okafor",
+      "aliases": [
+        "Joy"
+      ],
+      "org": "Northwind Grill",
+      "role": "Store operations",
+      "responsibilities": []
+    },
+    {
+      "id": "p-tomas",
+      "name": "Tomas Novak",
+      "aliases": [
+        "Tomas"
+      ],
+      "org": "Northwind Grill",
+      "role": "Vendor liaison",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "4101",
+      "name": "Maple Ridge",
+      "aliases": [
+        "Maple"
+      ],
+      "timezone": "America/Chicago"
+    },
+    {
+      "store_id": "4102",
+      "name": "Maple Grove",
+      "aliases": [
+        "Maple"
+      ],
+      "timezone": "America/Chicago"
+    },
+    {
+      "store_id": "4210",
+      "name": "Harbor Point",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

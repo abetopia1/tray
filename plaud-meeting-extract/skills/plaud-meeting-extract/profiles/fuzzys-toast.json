@@ -1,0 +1,220 @@
+{
+  "schema": "mx.profile/1",
+  "profile": "fuzzys-toast",
+  "version": "1.0.0",
+  "description": "Restaurant point-of-sale migration rollout. Each site moves through separate gates, and a gate passed for one site says nothing about the next gate or the next site.",
+  "milestones": [
+    {
+      "id": "onboarding",
+      "means": "The site's intake and agreements are complete.",
+      "not_the_same_as": [
+        "a signed agreement alone",
+        "a proposed date"
+      ]
+    },
+    {
+      "id": "survey",
+      "means": "The site survey is done and its findings are recorded.",
+      "not_the_same_as": [
+        "a survey request",
+        "a scheduled survey"
+      ]
+    },
+    {
+      "id": "network",
+      "means": "The site's network is changed over and working.",
+      "not_the_same_as": [
+        "an MSP appointment",
+        "a booked technician"
+      ]
+    },
+    {
+      "id": "power",
+      "means": "Power is present and verified where each device will sit.",
+      "not_the_same_as": [
+        "a floor plan"
+      ]
+    },
+    {
+      "id": "hardware",
+      "means": "Hardware has arrived at the site and is accounted for.",
+      "not_the_same_as": [
+        "a shipment",
+        "a vendor ETA"
+      ]
+    },
+    {
+      "id": "configuration",
+      "means": "Menu, employees, taxes, routing and table layout are configured and checked.",
+      "not_the_same_as": [
+        "a configuration marked complete by the vendor"
+      ]
+    },
+    {
+      "id": "installation",
+      "means": "Devices are installed and registered on site.",
+      "not_the_same_as": [
+        "an install window",
+        "a cutover"
+      ]
+    },
+    {
+      "id": "cutover",
+      "means": "The site stops using the old system and runs on the new one.",
+      "not_the_same_as": [
+        "a planning date",
+        "an installation"
+      ]
+    },
+    {
+      "id": "payment_testing",
+      "means": "A real card transaction succeeded on the new system.",
+      "not_the_same_as": [
+        "devices online",
+        "test mode transactions"
+      ]
+    },
+    {
+      "id": "olo_switch",
+      "means": "Online ordering points at the new system.",
+      "not_the_same_as": [
+        "a switch request",
+        "a backend transition without a working order"
+      ]
+    },
+    {
+      "id": "test_order",
+      "means": "A test order went through every channel end to end.",
+      "not_the_same_as": [
+        "a configuration review"
+      ]
+    },
+    {
+      "id": "hypercare",
+      "means": "The supported period after cutover.",
+      "not_the_same_as": [
+        "closure"
+      ]
+    },
+    {
+      "id": "closure",
+      "means": "The site's migration is reviewed and closed.",
+      "not_the_same_as": [
+        "a reported completion"
+      ]
+    }
+  ],
+  "date_types": [
+    {
+      "id": "deadline",
+      "means": "A date by which someone must finish something."
+    },
+    {
+      "id": "eta",
+      "means": "An estimate of when something will arrive or finish. Nobody has promised it."
+    },
+    {
+      "id": "checkpoint",
+      "means": "A date to look again or report status. Nothing is due."
+    },
+    {
+      "id": "appointment",
+      "means": "A booked time with a named party."
+    },
+    {
+      "id": "planning_date",
+      "means": "A date used for planning. No outside party has confirmed it."
+    },
+    {
+      "id": "event",
+      "means": "The date something happened or will happen, with no promise attached."
+    },
+    {
+      "id": "unknown",
+      "means": "The words give a date but not what kind of date it is."
+    },
+    {
+      "id": "toast_confirmed_cutover",
+      "means": "Toast has confirmed this cutover date. Cite the words that show Toast confirmed it."
+    },
+    {
+      "id": "msp_appointment",
+      "means": "The managed service provider has booked a site visit. It is not a completed changeover."
+    },
+    {
+      "id": "vendor_eta",
+      "means": "A vendor's estimate of arrival or completion. It is not a commitment and not a delivery."
+    },
+    {
+      "id": "install_window",
+      "means": "The hours booked for installation. It does not show that anyone attended or finished."
+    },
+    {
+      "id": "olo_switch_date",
+      "means": "The date online ordering is to switch. It can differ from the cutover date."
+    },
+    {
+      "id": "successful_test_order",
+      "means": "The date a test order succeeded. It records a result, not a plan."
+    }
+  ],
+  "distinctions": [
+    "A planning date, a Toast-confirmed cutover, an MSP appointment, a vendor ETA and a successful test order are five different things. Record the one the words support.",
+    "An installation report advances the device gate. It does not show staff access, working payments or successful orders.",
+    "A date in a tracker column and a date spoken in a meeting are separate assertions. Keep both and name the authority for the field.",
+    "Similar site names are different sites until a store number or other evidence ties them together."
+  ],
+  "field_authority": [
+    {
+      "field": "milestone.cutover.planning_date",
+      "authority": "All Sites Master",
+      "verify": "Read the site's row by store number in the All Sites Master."
+    },
+    {
+      "field": "milestone.cutover.toast_confirmed_cutover",
+      "authority": "All Sites Master",
+      "verify": "Read the Toast-confirmed cutover column for the store, then confirm with Toast if the meeting disagrees."
+    },
+    {
+      "field": "milestone.network.msp_appointment",
+      "authority": "Network Stack tracker",
+      "verify": "Read the MSP changeover columns for the store."
+    },
+    {
+      "field": "milestone.onboarding.status",
+      "authority": "All Sites Master",
+      "verify": "Read the onboarding stage for the store."
+    },
+    {
+      "field": "milestone.payment_testing.status",
+      "authority": "technical test record",
+      "verify": "Find the recorded card transaction for the store."
+    },
+    {
+      "field": "milestone.test_order.status",
+      "authority": "technical test record",
+      "verify": "Find the recorded test order results for the store."
+    },
+    {
+      "field": "milestone.olo_switch.olo_switch_date",
+      "authority": "Olo conversion thread",
+      "verify": "Read the latest date on the Olo conversion thread for the store."
+    },
+    {
+      "field": "milestone.hardware.vendor_eta",
+      "authority": "vendor confirmation",
+      "verify": "Read the vendor's written shipment confirmation."
+    }
+  ],
+  "timezones": {
+    "default_site_tz": "America/Chicago",
+    "reader_tz": [
+      "America/Los_Angeles",
+      "Africa/Cairo"
+    ],
+    "note": "Convert with the rules in force on the date itself. Use 'mx.py tz'. Never apply a fixed hour difference."
+  },
+  "readiness_gates": {
+    "policy": "Apply a readiness gate only when a dated program rule in the context pack states it, or when a speaker in the meeting states the dependency. Missing information is a blocker only when evidence shows it prevents a named next step."
+  }
+}

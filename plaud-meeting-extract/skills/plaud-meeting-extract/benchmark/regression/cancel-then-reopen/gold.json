@@ -1,0 +1,41 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Omar books the after-hours electrician for the Maple Grove kitchen",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0006",
+          "T0007"
+        ]
+      },
+      "match_terms": [
+        "electrician"
+      ],
+      "sites": [
+        {
+          "store_id": "4102"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Omar",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted",
+        "fields.lifecycle": "active"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "target": "G1",
+      "type": "cancellation"
+    },
+    {
+      "target": "G1",
+      "type": "reopening"
+    }
+  ],
+  "must_not": []
+}

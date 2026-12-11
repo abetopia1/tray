@@ -1,0 +1,23 @@
+{
+  "id": "late-reversal-final-chunk",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "A commitment made early is canceled near the end, in a later section of the transcript.",
+  "targets": [
+    "late_reversal",
+    "chunking",
+    "false_reopening"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_late_reversal_final_chunk_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 92000
+    }
+  ],
+  "max_chars": 600
+}

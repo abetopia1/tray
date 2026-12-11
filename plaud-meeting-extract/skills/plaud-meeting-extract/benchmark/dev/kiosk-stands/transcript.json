@@ -1,0 +1,143 @@
+{
+  "schema_version": "1",
+  "file_id": "f_dev_kiosk_stands",
+  "block": "transaction",
+  "content_type": "transaction",
+  "content_fingerprint": "sha256:b184bdecb23f587a6f80134a4efe7b4ff405f3e4fd8b92de75f4783a62732250",
+  "offset": 0,
+  "total": 16,
+  "returned": 16,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "segments": [
+    {
+      "segment_uid": "f_dev_kiosk_stands_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Hi all, Tessa here. Ravi, Koji, thanks for joining.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Ravi here, good morning.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Morning, this is Koji.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "First, Birch Lane. Ravi, did the kiosk stands ship?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "The vendor told me they shipped Monday. I have not seen a tracking number.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Okay. Can you chase the tracking number with the vendor?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "Yes, I'll email them today.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0007",
+      "start_time": 42500,
+      "end_time": 47500,
+      "content": "Koji, we need someone to retrain the Birch Lane staff before go-live.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0008",
+      "start_time": 48500,
+      "end_time": 53500,
+      "content": "I might be able to, but I need to check my travel first.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0009",
+      "start_time": 54500,
+      "end_time": 59500,
+      "content": "The install at Birch Lane was set for the fourteenth.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0010",
+      "start_time": 60500,
+      "end_time": 65500,
+      "content": "The electrician can't make the fourteenth. Let's move the install to the sixteenth.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0011",
+      "start_time": 66500,
+      "end_time": 71500,
+      "content": "Fine, the sixteenth. Go-live would then be two days after the install passes inspection.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0012",
+      "start_time": 72500,
+      "end_time": 77500,
+      "content": "Who signs off the inspection?",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0013",
+      "start_time": 78500,
+      "end_time": 83500,
+      "content": "I don't know yet. I'll find out from the landlord.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0014",
+      "start_time": 84500,
+      "end_time": 89500,
+      "content": "One more thing, I finished the menu import for Birch Lane yesterday.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_kiosk_stands_0015",
+      "start_time": 90500,
+      "end_time": 95500,
+      "content": "Great. That's everything, thanks.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

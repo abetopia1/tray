@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_reschedule_owner_unchanged_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:8718d4985e9e5f01cccb91f2b827a2530e2f048211481ee7b0c676f6120bf085",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_reschedule_owner_unchanged_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "It's Elena. Omar, are you there?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reschedule_owner_unchanged_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Omar here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_reschedule_owner_unchanged_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll deliver the cabling report for Pine Hollow by March 20.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_reschedule_owner_unchanged_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Great.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reschedule_owner_unchanged_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Actually the audit moved. Can you make it March 27 instead?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reschedule_owner_unchanged_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Sure, March 27 works.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

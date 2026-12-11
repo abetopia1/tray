@@ -1,0 +1,341 @@
+{
+  "schema": "mx.records/1",
+  "stage": "draft",
+  "run_id": "{{RUN_ID}}",
+  "environment_id": "{{ENV_ID}}",
+  "chunks_processed": {
+    "R1": [
+      "C01"
+    ]
+  },
+  "speakers": {
+    "R1": {
+      "Speaker 1": {
+        "person": "Alex",
+        "person_id": "p-alex",
+        "basis": "self_identified",
+        "evidence": [
+          "E1"
+        ]
+      },
+      "Speaker 2": {
+        "person": "Priya",
+        "person_id": "p-priya",
+        "basis": "addressed_by_name",
+        "evidence": [
+          "E2",
+          "E3"
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "E1": {
+      "rec": "R1",
+      "turn": "T0001",
+      "quote": "this is Alex"
+    },
+    "E2": {
+      "rec": "R1",
+      "turn": "T0001",
+      "quote": "Priya, are you on?"
+    },
+    "E3": {
+      "rec": "R1",
+      "turn": "T0002",
+      "quote": "Yes, I'm here."
+    },
+    "E4": {
+      "rec": "R1",
+      "turn": "T0003",
+      "quote": "I will ask the vendor to confirm a technician."
+    },
+    "E5": {
+      "rec": "R1",
+      "turn": "T0003",
+      "quote": "For Cedar Falls"
+    },
+    "E6": {
+      "rec": "R1",
+      "turn": "T0007",
+      "quote": "I sent the request to the vendor this morning."
+    },
+    "E7": {
+      "rec": "R1",
+      "turn": "T0007",
+      "quote": "We have not received confirmation."
+    },
+    "E8": {
+      "rec": "R1",
+      "turn": "T0004",
+      "quote": "Can you also get me the cut sheet by Thursday?"
+    },
+    "E9": {
+      "rec": "R1",
+      "turn": "T0005",
+      "quote": "I can do that."
+    },
+    "E10": {
+      "rec": "R1",
+      "turn": "T0006",
+      "quote": "do we know if the network closet has power?"
+    },
+    "E11": {
+      "rec": "R1",
+      "turn": "T0008",
+      "quote": "Not sure about the power."
+    }
+  },
+  "records": [
+    {
+      "id": "A-001",
+      "type": "action",
+      "kind": "inquiry",
+      "statement": "Alex asks the vendor to confirm a technician for Cedar Falls.",
+      "done_when": "The request to the vendor exists in writing.",
+      "sites": [
+        {
+          "store_id": "9001",
+          "name": "Cedar Falls",
+          "as_spoken": "Cedar Falls",
+          "match": "verified",
+          "evidence": [
+            "E5"
+          ]
+        }
+      ],
+      "fields": {
+        "deliverable": {
+          "value": "Ask the vendor to confirm a technician",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ]
+        },
+        "owner": {
+          "value": "Alex",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ],
+          "speaker": "Speaker 1",
+          "person_id": "p-alex",
+          "identity": "speaker_resolved"
+        },
+        "speech_act": {
+          "value": "commitment",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ]
+        },
+        "assignment": {
+          "value": "self",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ]
+        },
+        "acceptance": {
+          "value": "accepted",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ]
+        },
+        "condition": {
+          "value": "none",
+          "basis": "not_stated"
+        },
+        "execution": {
+          "value": "reported_complete",
+          "basis": "transcript",
+          "evidence": [
+            "E6"
+          ]
+        },
+        "lifecycle": {
+          "value": "active",
+          "basis": "not_stated"
+        },
+        "verification": {
+          "value": "transcript_report",
+          "basis": "transcript",
+          "evidence": [
+            "E6"
+          ]
+        }
+      },
+      "links": {
+        "outcome": "P-001"
+      },
+      "times": {
+        "event_time": {
+          "text": "this morning",
+          "normalized": null,
+          "evidence": [
+            "E6"
+          ]
+        }
+      },
+      "review": {
+        "state": "ready_for_review"
+      }
+    },
+    {
+      "id": "P-001",
+      "type": "dependency",
+      "statement": "A vendor technician must be confirmed for Cedar Falls.",
+      "sites": [
+        {
+          "store_id": "9001",
+          "name": "Cedar Falls",
+          "as_spoken": "Cedar Falls",
+          "match": "verified",
+          "evidence": [
+            "E5"
+          ]
+        }
+      ],
+      "fields": {
+        "dependency": {
+          "value": "Technician availability",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ]
+        },
+        "party": {
+          "value": "the vendor",
+          "basis": "transcript",
+          "evidence": [
+            "E4"
+          ]
+        },
+        "state": {
+          "value": "requested",
+          "basis": "transcript",
+          "evidence": [
+            "E6"
+          ]
+        },
+        "acceptance": {
+          "value": "not_evidenced",
+          "basis": "transcript",
+          "evidence": [
+            "E7"
+          ]
+        }
+      },
+      "review": {
+        "state": "ready_for_review"
+      }
+    },
+    {
+      "id": "A-002",
+      "type": "action",
+      "kind": "deliverable",
+      "statement": "Alex gets the cut sheet to Priya.",
+      "done_when": "Priya has the cut sheet.",
+      "fields": {
+        "deliverable": {
+          "value": "Get the cut sheet to Priya",
+          "basis": "transcript",
+          "evidence": [
+            "E8"
+          ]
+        },
+        "owner": {
+          "value": "Alex",
+          "basis": "transcript",
+          "evidence": [
+            "E9"
+          ],
+          "speaker": "Speaker 1",
+          "person_id": "p-alex",
+          "identity": "speaker_resolved"
+        },
+        "speech_act": {
+          "value": "request",
+          "basis": "transcript",
+          "evidence": [
+            "E8"
+          ]
+        },
+        "assignment": {
+          "value": "by_other",
+          "basis": "transcript",
+          "evidence": [
+            "E8"
+          ],
+          "by": "Priya"
+        },
+        "acceptance": {
+          "value": "accepted",
+          "basis": "transcript",
+          "evidence": [
+            "E9"
+          ]
+        },
+        "condition": {
+          "value": "none",
+          "basis": "not_stated"
+        },
+        "execution": {
+          "value": "not_evidenced",
+          "basis": "not_stated"
+        },
+        "lifecycle": {
+          "value": "active",
+          "basis": "not_stated"
+        },
+        "verification": {
+          "value": "none",
+          "basis": "not_stated"
+        }
+      },
+      "dates": [
+        {
+          "role": "due",
+          "date_type": "deadline",
+          "original": "by Thursday",
+          "normalized": null,
+          "precision": "relative",
+          "tz_basis": "unstated",
+          "ambiguity": "The meeting date decides which Thursday is meant.",
+          "evidence": [
+            "E8"
+          ]
+        }
+      ],
+      "review": {
+        "state": "ready_for_review"
+      }
+    },
+    {
+      "id": "Q-001",
+      "type": "question",
+      "statement": "Does the network closet have power?",
+      "fields": {
+        "question": {
+          "value": "Does the network closet have power?",
+          "basis": "transcript",
+          "evidence": [
+            "E10"
+          ]
+        },
+        "answer_state": {
+          "value": "unanswered",
+          "basis": "transcript",
+          "evidence": [
+            "E11"
+          ]
+        }
+      },
+      "review": {
+        "state": "ready_for_review"
+      }
+    }
+  ],
+  "changes": []
+}

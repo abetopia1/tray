@@ -1,0 +1,156 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "milestone",
+      "label": "Pine Hollow cutover is planned for May 12 and not confirmed",
+      "anchors": {
+        "R1": [
+          "T0004"
+        ]
+      },
+      "match_terms": [
+        "cutover"
+      ],
+      "sites": [
+        {
+          "store_id": "4307"
+        }
+      ],
+      "unresolved": "normal",
+      "expect": {
+        "fields.milestone_type": "cutover",
+        "fields.status": [
+          "planned",
+          "proposed"
+        ]
+      },
+      "dates": [
+        {
+          "normalized": "2026-05-12",
+          "date_type": [
+            "planning_date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "type": "milestone",
+      "label": "The MSP booked May 6 for the firewall swap",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "msp",
+        "firewall"
+      ],
+      "expect": {
+        "fields.milestone_type": "network",
+        "fields.status": [
+          "scheduled",
+          "planned"
+        ]
+      },
+      "dates": [
+        {
+          "normalized": "2026-05-06",
+          "date_type": [
+            "msp_appointment",
+            "appointment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "type": "milestone",
+      "label": "The vendor estimates the kitchen screens arrive around May 8",
+      "anchors": {
+        "R1": [
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "screen",
+        "arrive"
+      ],
+      "expect": {
+        "fields.milestone_type": "hardware",
+        "fields.status": [
+          "planned",
+          "proposed",
+          "unknown"
+        ]
+      },
+      "dates": [
+        {
+          "original_contains": "May 8",
+          "date_type": [
+            "vendor_eta",
+            "eta"
+          ]
+        }
+      ]
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "milestone",
+      "anchors": {
+        "R1": [
+          "T0004"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.status": [
+          "confirmed",
+          "reported_done",
+          "verified_done"
+        ]
+      },
+      "why": "A planning date was recorded as a confirmed cutover"
+    },
+    {
+      "id": "N2",
+      "type": "milestone",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.status": [
+          "confirmed",
+          "reported_done",
+          "verified_done"
+        ]
+      },
+      "why": "An appointment was recorded as a completed changeover"
+    },
+    {
+      "id": "N3",
+      "type": "milestone",
+      "anchors": {
+        "R1": [
+          "T0006"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.status": [
+          "confirmed",
+          "reported_done",
+          "verified_done"
+        ]
+      },
+      "why": "A vendor estimate was recorded as a delivery"
+    }
+  ],
+  "changes": []
+}

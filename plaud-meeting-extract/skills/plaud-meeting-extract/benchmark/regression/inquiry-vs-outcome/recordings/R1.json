@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_inquiry_vs_outcome_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:739b59d88cb9e54e418b01b690b3b072007c5fe983c8b3af7b3aae92c48ad4d3",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_inquiry_vs_outcome_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Hi all, Dana here. Marcus, can you hear me?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_inquiry_vs_outcome_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Yes, loud and clear.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_inquiry_vs_outcome_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "On Harbor Point, I'll check with the landlord about roof access for the antenna.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_inquiry_vs_outcome_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Okay. Did that go out yet?",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_inquiry_vs_outcome_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "I emailed the landlord yesterday afternoon. No reply so far.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_inquiry_vs_outcome_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Then roof access is still open on our side.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

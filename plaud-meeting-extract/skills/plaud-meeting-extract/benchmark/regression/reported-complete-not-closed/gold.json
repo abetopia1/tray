@@ -1,0 +1,52 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Ravi files the Harbor Point permit",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "match_terms": [
+        "permit",
+        "file"
+      ],
+      "sites": [
+        {
+          "store_id": "4210"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Ravi",
+        "fields.execution": "reported_complete",
+        "fields.lifecycle": "active",
+        "fields.verification": "transcript_report"
+      }
+    },
+    {
+      "id": "G2",
+      "type": [
+        "dependency",
+        "question",
+        "issue"
+      ],
+      "label": "The city has not returned the stamped permit",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "stamped"
+      ],
+      "open": true,
+      "unresolved": "critical",
+      "expect": {}
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}

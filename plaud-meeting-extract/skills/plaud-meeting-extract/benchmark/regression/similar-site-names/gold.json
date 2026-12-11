@@ -1,0 +1,66 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Tomas reschedules the install crew for a Maple store",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "match_terms": [
+        "crew",
+        "reschedule"
+      ],
+      "sites": [
+        {
+          "match": "ambiguous"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Tomas",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      }
+    },
+    {
+      "id": "G2",
+      "type": "question",
+      "label": "Which Maple store the crew change applies to",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "which"
+      ],
+      "optional": true,
+      "expect": {
+        "fields.answer_state": [
+          "unanswered",
+          "deferred"
+        ]
+      }
+    },
+    {
+      "id": "G3",
+      "type": "action",
+      "label": "Tomas checks the work order",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "work order"
+      ],
+      "optional": true,
+      "expect": {}
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}

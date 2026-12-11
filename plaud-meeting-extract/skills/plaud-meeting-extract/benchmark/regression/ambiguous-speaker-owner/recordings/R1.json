@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_ambiguous_speaker_owner_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:350460e71ef7551264d17d0c7fbcdd2c735dce3c8a286cf60cfe22f7ece66420",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_ambiguous_speaker_owner_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Morning, it's Joy. Who else is on?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_ambiguous_speaker_owner_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Hey Joy.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_ambiguous_speaker_owner_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Hi.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_ambiguous_speaker_owner_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Someone needs to send the floor plan for Elm Street to the installer.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_ambiguous_speaker_owner_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "I'll send it this afternoon.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_ambiguous_speaker_owner_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Thanks.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

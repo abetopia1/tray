@@ -1,0 +1,84 @@
+{
+  "schema": "mx.inventory/1",
+  "run_id": "{{RUN_ID}}",
+  "environment_id": "{{ENV_ID}}",
+  "chunks_processed": {
+    "R1": [
+      "C01"
+    ]
+  },
+  "evidence": {
+    "E1": {
+      "rec": "R1",
+      "turn": "T0007",
+      "quote": "We have not received confirmation."
+    },
+    "E2": {
+      "rec": "R1",
+      "turn": "T0006",
+      "quote": "do we know if the network closet has power?"
+    },
+    "E3": {
+      "rec": "R1",
+      "turn": "T0008",
+      "quote": "Not sure about the power."
+    },
+    "E4": {
+      "rec": "R1",
+      "turn": "T0008",
+      "quote": "Let's"
+    },
+    "E5": {
+      "rec": "R1",
+      "turn": "T0004",
+      "quote": "by Thursday"
+    }
+  },
+  "items": [
+    {
+      "id": "U-001",
+      "kind": "unconfirmed_dependency",
+      "statement": "The vendor has not confirmed a technician for Cedar Falls.",
+      "evidence": [
+        "E1"
+      ],
+      "why_unresolved": "The request was sent and no confirmation had arrived by the end of the meeting.",
+      "later_mentions_checked_through": "T0008",
+      "critical": true
+    },
+    {
+      "id": "U-002",
+      "kind": "open_question",
+      "statement": "Nobody knows whether the network closet has power.",
+      "evidence": [
+        "E2",
+        "E3"
+      ],
+      "why_unresolved": "The question was asked and the only reply was that the speaker was not sure.",
+      "later_mentions_checked_through": "T0008",
+      "critical": false
+    },
+    {
+      "id": "U-003",
+      "kind": "other",
+      "statement": "The recording stops in the middle of a sentence.",
+      "evidence": [
+        "E4"
+      ],
+      "why_unresolved": "Whatever followed is not in the transcript.",
+      "later_mentions_checked_through": "T0008",
+      "critical": false
+    },
+    {
+      "id": "U-004",
+      "kind": "unconfirmed_date",
+      "statement": "The cut sheet is due by a Thursday that nobody dated.",
+      "evidence": [
+        "E5"
+      ],
+      "why_unresolved": "The meeting date decides which Thursday is meant.",
+      "later_mentions_checked_through": "T0008",
+      "critical": false
+    }
+  ]
+}

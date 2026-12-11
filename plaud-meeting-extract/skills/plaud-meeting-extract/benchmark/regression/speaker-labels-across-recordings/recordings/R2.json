@@ -1,0 +1,49 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_speaker_labels_across_recordings_r2",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:1db8dd617a859775830b308f1cf8fd8c5bb9dcc23cc624f27d61d57266e74e34",
+  "availability": "readable",
+  "offset": 0,
+  "total": 4,
+  "returned": 4,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r2_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Hi, it's Lena.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r2_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Hey.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r2_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll send the Elm Street allergen sheet tomorrow.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r2_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Thanks.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

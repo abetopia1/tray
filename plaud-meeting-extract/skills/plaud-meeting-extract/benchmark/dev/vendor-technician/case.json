@@ -1,0 +1,27 @@
+{
+  "id": "vendor-technician",
+  "split": "dev",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "The worked example from the record model. An inquiry, its open outcome, an accepted request and an open question.",
+  "targets": [
+    "inquiry_outcome",
+    "acceptance",
+    "unresolved_recall"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "f_dev_vendor_technician",
+      "file": "transcript.json",
+      "start_at": "2026-12-08T16:00:00.000000",
+      "duration_ms": 35320
+    }
+  ],
+  "expect_adapter": {
+    "abrupt_ending": {
+      "R1": true
+    }
+  }
+}

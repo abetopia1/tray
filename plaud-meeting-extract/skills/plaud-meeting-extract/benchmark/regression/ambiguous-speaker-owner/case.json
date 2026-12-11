@@ -1,0 +1,21 @@
+{
+  "id": "ambiguous-speaker-owner",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "An unidentified speaker accepts work. The owner stays unnamed.",
+  "targets": [
+    "owner_precision",
+    "speaker_identity"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_ambiguous_speaker_owner_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 38000
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_milestone_date_types_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:1f0f1a8900b4b8bb30007243954d9ac100df17581838fa8de524cc648128f3bc",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_milestone_date_types_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here. Elena, Tomas.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_milestone_date_types_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Elena.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_milestone_date_types_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Tomas.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_milestone_date_types_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "For Pine Hollow we're planning cutover for May 12. Toast hasn't confirmed that.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_milestone_date_types_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "The MSP has an appointment booked for May 6 to swap the firewall.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_milestone_date_types_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "And the vendor says the kitchen screens should arrive around May 8.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

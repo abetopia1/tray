@@ -1,0 +1,38 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-03-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-ravi",
+      "name": "Ravi Shah",
+      "aliases": [
+        "Ravi"
+      ],
+      "org": "Northwind Grill",
+      "role": "Finance",
+      "responsibilities": []
+    },
+    {
+      "id": "p-elena",
+      "name": "Elena Ruiz",
+      "aliases": [
+        "Elena"
+      ],
+      "org": "Northwind Grill",
+      "role": "Field operations",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "4101",
+      "name": "Maple Ridge",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

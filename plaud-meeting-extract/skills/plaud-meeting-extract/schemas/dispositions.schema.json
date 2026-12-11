@@ -1,0 +1,162 @@
+{
+ "$comment": "Reconciliation verdicts. Every inventory item, removed draft record, later mention and lint gets one.",
+ "type": "object",
+ "required": [
+  "schema",
+  "run_id",
+  "inventory",
+  "removed",
+  "later_mentions",
+  "lints"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "mx.dispositions/1"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "inventory": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "disposition",
+     "note"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "disposition": {
+      "enum": [
+       "added",
+       "already_represented",
+       "resolved_later",
+       "duplicate",
+       "out_of_scope",
+       "insufficient_support"
+      ]
+     },
+     "records": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^E[0-9]+$"
+      }
+     },
+     "duplicate_of": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string",
+      "minLength": 3
+     }
+    }
+   }
+  },
+  "removed": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "reason",
+     "note"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "reason": {
+      "enum": [
+       "duplicate",
+       "unsupported",
+       "out_of_scope",
+       "merged_into",
+       "split_into"
+      ]
+     },
+     "records": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "note": {
+      "type": "string",
+      "minLength": 3
+     }
+    }
+   }
+  },
+  "later_mentions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "verdict"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "verdict": {
+      "enum": [
+       "no_change",
+       "restatement",
+       "unrelated",
+       "change"
+      ]
+     },
+     "change": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "lints": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "verdict",
+     "note"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "verdict": {
+      "enum": [
+       "fixed",
+       "stands",
+       "not_applicable"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "minLength": 3
+     }
+    }
+   }
+  }
+ }
+}

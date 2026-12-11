@@ -1,0 +1,49 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_duplicate_recording_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:43d91bbf3cb832351c3544a7d609143adea0d456b6fa7b8b129b12588a8e59d5",
+  "availability": "readable",
+  "offset": 0,
+  "total": 4,
+  "returned": 4,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_duplicate_recording_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Ravi speaking. Lena, quick one.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_duplicate_recording_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Lena here, go ahead now.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_duplicate_recording_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll upload the tax table for Elm Street tonight.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_duplicate_recording_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Thanks. Nothing else from me.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

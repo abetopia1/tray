@@ -1,0 +1,5 @@
+{
+  "name": "plaud-meeting-extract",
+  "version": "1.0.0",
+  "description": "Turn Plaud recordings into a verified evidence record and a manager readout: pinned transcripts, two context-separated passes, code-checked citations, typed changes, and a locked benchmark."
+}

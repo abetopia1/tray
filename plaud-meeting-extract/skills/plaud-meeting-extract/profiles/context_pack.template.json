@@ -1,0 +1,13 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "REPLACE",
+  "as_of": null,
+  "verified_by": null,
+  "people": [],
+  "sites": [],
+  "glossary": [],
+  "program_rules": [],
+  "notes": [
+    "Fill this from a verified source and set as_of and verified_by. An empty pack is valid; owners and sites then stay as spoken."
+  ]
+}

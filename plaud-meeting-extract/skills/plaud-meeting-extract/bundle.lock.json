@@ -1,0 +1,36 @@
+{
+  "bundle_version": "1.0.0",
+  "hash": "cf88ecc7184c4899",
+  "components": {
+    "core_instructions": {
+      "version": "1.0.0",
+      "hash": "9c6bed900b2cc14c"
+    },
+    "prompts": {
+      "version": "1.0.0",
+      "hash": "b474868f30fe3ca2"
+    },
+    "domain_profiles": {
+      "version": "1.0.0",
+      "hash": "5b0ae22379cf3e8d"
+    },
+    "schema": {
+      "version": "1.0.0",
+      "hash": "641ef08d047bca96"
+    },
+    "validators": {
+      "version": "1.0.0",
+      "hash": "ce4c5336347902e6"
+    },
+    "source_adapter": {
+      "version": "1.0.0",
+      "hash": "f5e4a714df78dd89"
+    },
+    "benchmark": {
+      "version": "1.0.0",
+      "hash": "f8c9ddcd17746c3f"
+    }
+  },
+  "validators_version": "1.0.0",
+  "adapter_version": "1.0.0"
+}

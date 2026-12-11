@@ -1,0 +1,53 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Lena exports the Maple Ridge menu",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "match_terms": [
+        "export"
+      ],
+      "sites": [
+        {
+          "store_id": "4101"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Lena",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      }
+    },
+    {
+      "id": "G2",
+      "type": "action",
+      "label": "Lena sends the modifier list to the vendor",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "match_terms": [
+        "modifier"
+      ],
+      "expect": {
+        "fields.owner": "Lena",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      },
+      "dates": [
+        {
+          "role": "due",
+          "original_contains": "Wednesday"
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}

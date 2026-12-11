@@ -1,0 +1,71 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": [
+        "milestone",
+        "action"
+      ],
+      "label": "The Harbor Point circuit was reported installed on the twelfth",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0005",
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "circuit",
+        "installed"
+      ],
+      "sites": [
+        {
+          "store_id": "4210"
+        }
+      ],
+      "expect": {},
+      "dates": [
+        {
+          "original_contains": "twelfth"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "type": "action",
+      "label": "Ravi is asked to send Marcus the circuit invoice",
+      "anchors": {
+        "R1": [
+          "T0007",
+          "T0008"
+        ]
+      },
+      "match_terms": [
+        "invoice"
+      ],
+      "expect": {
+        "fields.owner": "Ravi",
+        "fields.speech_act": [
+          "request",
+          "assignment"
+        ],
+        "fields.acceptance": "not_evidenced"
+      }
+    }
+  ],
+  "changes": [
+    {
+      "target": "G1",
+      "type": "corrected_recollection"
+    }
+  ],
+  "perturb": {
+    "move_correction_last": {
+      "turns": [
+        "T0005",
+        "T0006"
+      ]
+    }
+  },
+  "must_not": []
+}

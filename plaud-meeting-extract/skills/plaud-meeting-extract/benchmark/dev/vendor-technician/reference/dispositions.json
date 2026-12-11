@@ -1,0 +1,38 @@
+{
+  "schema": "mx.dispositions/1",
+  "run_id": "{{RUN_ID}}",
+  "inventory": [
+    {
+      "id": "U-001",
+      "disposition": "already_represented",
+      "records": [
+        "P-001"
+      ],
+      "note": "P-001 holds the unconfirmed technician with acceptance not evidenced."
+    },
+    {
+      "id": "U-002",
+      "disposition": "already_represented",
+      "records": [
+        "Q-001"
+      ],
+      "note": "Q-001 is the unanswered power question."
+    },
+    {
+      "id": "U-003",
+      "disposition": "insufficient_support",
+      "note": "The cut-off sentence names no item. The abrupt ending is reported in coverage."
+    },
+    {
+      "id": "U-004",
+      "disposition": "already_represented",
+      "records": [
+        "A-002"
+      ],
+      "note": "A-002 keeps the due date as spoken with the ambiguity stated."
+    }
+  ],
+  "removed": [],
+  "later_mentions": [],
+  "lints": []
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_conditional_date_rule_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:5f467270c5f6772bee06a4147d28d0db308ee0848568f8de52136e4a268e96e4",
+  "availability": "readable",
+  "offset": 0,
+  "total": 5,
+  "returned": 5,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_conditional_date_rule_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here with Lena.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_conditional_date_rule_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Hi Dana, Lena speaking.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_conditional_date_rule_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Lena, when will the menu build for Maple Ridge be ready for review?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_conditional_date_rule_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "I'll have it ready three business days after we get the signed tax form. We don't have the form yet.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_conditional_date_rule_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Understood. So no date until the form lands.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

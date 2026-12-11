@@ -1,0 +1,37 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "decision",
+      "label": "The steering group approved the handheld count and bracket price",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "handheld",
+        "approved"
+      ],
+      "expect": {
+        "fields.class": "reported_prior_approval",
+        "fields.authority": {
+          "contains": "steering"
+        }
+      },
+      "quantities": [
+        {
+          "operator": ">=",
+          "value": 4
+        },
+        {
+          "operator": "<",
+          "value": 80
+        }
+      ]
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}

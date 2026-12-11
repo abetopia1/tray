@@ -1,0 +1,48 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-03-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-dana",
+      "name": "Dana Whitlock",
+      "aliases": [
+        "Dana"
+      ],
+      "org": "Northwind Grill",
+      "role": "Program lead",
+      "responsibilities": []
+    },
+    {
+      "id": "p-joy",
+      "name": "Joy Okafor",
+      "aliases": [
+        "Joy"
+      ],
+      "org": "Northwind Grill",
+      "role": "Store operations",
+      "responsibilities": []
+    },
+    {
+      "id": "p-tomas",
+      "name": "Tomas Novak",
+      "aliases": [
+        "Tomas"
+      ],
+      "org": "Northwind Grill",
+      "role": "Vendor liaison",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "4102",
+      "name": "Maple Grove",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

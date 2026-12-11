@@ -1,0 +1,30 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "An unidentified speaker sends the Elm Street floor plan to the installer",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "floor plan"
+      ],
+      "sites": [
+        {
+          "store_id": "4410"
+        }
+      ],
+      "expect": {
+        "fields.owner": null,
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      }
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}

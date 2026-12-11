@@ -1,0 +1,49 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_carryover_silence_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:bdad9102625448b7a9478505e18f2fe37ad7c28292b0d83f439a1a61ea7eed89",
+  "availability": "readable",
+  "offset": 0,
+  "total": 4,
+  "returned": 4,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_carryover_silence_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Joy here. Ravi?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_carryover_silence_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Ravi here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_carryover_silence_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll send the updated budget sheet for Pine Hollow by Friday.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_carryover_silence_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Thanks. That's all I had.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

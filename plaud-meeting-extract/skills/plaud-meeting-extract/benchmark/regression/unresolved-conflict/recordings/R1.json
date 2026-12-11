@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_unresolved_conflict_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:31080f3bf98cc0fa6c2115ce7f6503e1c8a8306219c96c5a61788be4d853d7e2",
+  "availability": "readable",
+  "offset": 0,
+  "total": 7,
+  "returned": 7,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here. Ravi, Lena.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Ravi.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Lena.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "The gift card cutover for Harbor Point is the fourteenth.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "No, my notes say the sixteenth.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "I'm fairly sure it's the fourteenth.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_unresolved_conflict_r1_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "We don't have the email in front of us. Leave it open.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

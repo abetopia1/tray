@@ -1,0 +1,21 @@
+{
+  "id": "reported-complete-not-closed",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "A speaker reports work as done. It stays active until someone checks.",
+  "targets": [
+    "false_closure",
+    "verification"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_reported_complete_not_closed_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 32000
+    }
+  ]
+}

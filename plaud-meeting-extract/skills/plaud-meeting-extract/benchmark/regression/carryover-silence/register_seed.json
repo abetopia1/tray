@@ -1,0 +1,63 @@
+{
+  "IT-00001": {
+    "item_id": "IT-00001",
+    "type": "action",
+    "statement": "Elena confirms the grease trap inspection for Harbor Point.",
+    "key": {
+      "sites": [
+        "4210"
+      ],
+      "workstream": null,
+      "milestone": null,
+      "tokens": [
+        "confir",
+        "elena",
+        "grease",
+        "harbor",
+        "inspec",
+        "point",
+        "trap"
+      ]
+    },
+    "state": {
+      "speech_act": "commitment",
+      "assignment": "self",
+      "acceptance": "accepted",
+      "condition": "none",
+      "execution": "not_evidenced",
+      "lifecycle": "active",
+      "verification": "none",
+      "owner": "Elena",
+      "dates": []
+    },
+    "status": "active",
+    "first_seen": {
+      "run_id": "20260309-150000-seed",
+      "recording_ids": [
+        "bm_earlier_meeting"
+      ],
+      "meeting_start": [
+        "2026-03-09 15:00:00"
+      ]
+    },
+    "last_evidenced": {
+      "run_id": "20260309-150000-seed",
+      "recording_ids": [
+        "bm_earlier_meeting"
+      ],
+      "meeting_start": [
+        "2026-03-09 15:00:00"
+      ]
+    },
+    "anchors": [
+      {
+        "recording_id": "bm_earlier_meeting",
+        "fingerprint": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "segment_uids": [
+          "bm_earlier_meeting_0004"
+        ]
+      }
+    ],
+    "versions": 1
+  }
+}

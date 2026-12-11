@@ -1,0 +1,21 @@
+{
+  "id": "request-not-accepted",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "A direct assignment gets a deferral. It is not a commitment.",
+  "targets": [
+    "commitment_precision",
+    "unresolved_recall"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_request_not_accepted_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 44000
+    }
+  ]
+}

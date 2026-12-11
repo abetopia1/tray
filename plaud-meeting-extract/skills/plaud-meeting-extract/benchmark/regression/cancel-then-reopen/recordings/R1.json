@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_cancel_then_reopen_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:6d3d16f567a5e457b192793bed1979d329d3288d96c06e613bd66a14eccfccf5",
+  "availability": "readable",
+  "offset": 0,
+  "total": 7,
+  "returned": 7,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Elena here. Omar?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Omar here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll book the after-hours electrician for Maple Grove.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Hold on, the franchisee said they'd handle power themselves. Drop that.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Okay, dropped.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Wait, I just reread the message. They only meant the patio. We still need the electrician for the kitchen. Please book it.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_cancel_then_reopen_r1_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "Got it. I'll book the electrician for the kitchen.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

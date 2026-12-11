@@ -1,0 +1,41 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_speaker_labels_across_recordings_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:e695e45bbe0eb65b8f0950baeb28a3d03b1588169d6fe7cbfe9f0bff727c6657",
+  "availability": "readable",
+  "offset": 0,
+  "total": 3,
+  "returned": 3,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here. Marcus, you with me?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Marcus here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_speaker_labels_across_recordings_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll patch the Harbor Point switch tonight.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

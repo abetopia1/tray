@@ -1,0 +1,21 @@
+{
+  "id": "compound-action-split",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "One sentence holds two deliverables with different timing. Each gets its own record.",
+  "targets": [
+    "atomic_actions",
+    "date_correctness"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_compound_action_split_r1",
+      "start_at": "2026-04-06 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 26000
+    }
+  ]
+}

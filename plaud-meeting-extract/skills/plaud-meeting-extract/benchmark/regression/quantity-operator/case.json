@@ -1,0 +1,21 @@
+{
+  "id": "quantity-operator",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "Spoken bounds keep their operators, and a reported approval keeps its source.",
+  "targets": [
+    "quantity_correctness",
+    "decision_class"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_quantity_operator_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 32000
+    }
+  ]
+}

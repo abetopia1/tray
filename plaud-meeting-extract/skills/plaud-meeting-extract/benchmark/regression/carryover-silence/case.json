@@ -1,0 +1,29 @@
+{
+  "id": "carryover-silence",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "An earlier open item is not mentioned. Silence leaves it open and undated.",
+  "targets": [
+    "carryover",
+    "history"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_carryover_silence_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 26000
+    }
+  ],
+  "expect_history": {
+    "not_mentioned": [
+      "IT-00001"
+    ],
+    "register_status": {
+      "IT-00001": "active"
+    }
+  }
+}
