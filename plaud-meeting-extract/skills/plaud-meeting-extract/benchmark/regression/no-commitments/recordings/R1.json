@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_no_commitments_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:4fc53310b14b2d23ae8b34b0e188f623b3b5e3b73b9d7b0e0a1c84c93aae3821",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_no_commitments_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Ravi here. Elena, how was the conference?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_no_commitments_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Elena here. It was fine. Long days.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_no_commitments_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Did you see the keynote on kitchen display screens?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_no_commitments_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "I did. Interesting, nothing we'd use this year.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_no_commitments_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Agreed. Okay, I have nothing on the rollout today.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_no_commitments_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Same. Talk next week.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

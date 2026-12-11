@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_quantity_operator_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:674ce6c1822a00e9b9fb1eb3929fc14020df6f51d708b4574c84e685d76aacd9",
+  "availability": "readable",
+  "offset": 0,
+  "total": 5,
+  "returned": 5,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_quantity_operator_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Ravi here with Dana.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_quantity_operator_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Dana here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_quantity_operator_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "We approved at least four handhelds per store, and the bracket price is under 80 dollars each, tax not included.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_quantity_operator_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Who approved it?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_quantity_operator_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "The steering group, last Thursday.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

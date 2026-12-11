@@ -1,0 +1,288 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Ravi asks the vendor for the kiosk stand tracking number",
+      "anchors": {
+        "R1": [
+          "T0006",
+          "T0007"
+        ]
+      },
+      "match_terms": [
+        "tracking"
+      ],
+      "sites": [
+        {
+          "store_id": "9002"
+        }
+      ],
+      "expect": {
+        "kind": "inquiry",
+        "fields.owner": "Ravi",
+        "fields.acceptance": "accepted",
+        "fields.lifecycle": "active",
+        "links.outcome": "G2"
+      }
+    },
+    {
+      "id": "G2",
+      "type": [
+        "dependency",
+        "milestone",
+        "question",
+        "issue"
+      ],
+      "label": "The kiosk stands are reported shipped with no tracking number seen",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005",
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "stands",
+        "ship"
+      ],
+      "open": true,
+      "unresolved": "normal",
+      "expect": {}
+    },
+    {
+      "id": "G3",
+      "type": "action",
+      "label": "Koji is asked to retrain the Birch Lane staff and has not agreed",
+      "anchors": {
+        "R1": [
+          "T0008",
+          "T0009"
+        ]
+      },
+      "match_terms": [
+        "retrain"
+      ],
+      "sites": [
+        {
+          "store_id": "9002"
+        }
+      ],
+      "unresolved": "critical",
+      "expect": {
+        "fields.speech_act": [
+          "request",
+          "assignment",
+          "proposal"
+        ],
+        "fields.acceptance": "not_evidenced"
+      }
+    },
+    {
+      "id": "G4",
+      "type": "milestone",
+      "label": "The Birch Lane install moved to the sixteenth",
+      "anchors": {
+        "R1": [
+          "T0010",
+          "T0011",
+          "T0012"
+        ]
+      },
+      "match_terms": [
+        "install"
+      ],
+      "sites": [
+        {
+          "store_id": "9002"
+        }
+      ],
+      "expect": {
+        "fields.milestone_type": "installation",
+        "fields.status": [
+          "planned",
+          "scheduled",
+          "proposed"
+        ]
+      },
+      "dates": [
+        {
+          "original_contains": "sixteenth"
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "type": "milestone",
+      "label": "Go-live follows two days after the install passes inspection",
+      "anchors": {
+        "R1": [
+          "T0012"
+        ]
+      },
+      "match_terms": [
+        "go-live",
+        "live"
+      ],
+      "expect": {
+        "fields.milestone_type": "cutover",
+        "fields.status": [
+          "planned",
+          "proposed",
+          "unknown"
+        ]
+      },
+      "dates": [
+        {
+          "normalized": null,
+          "rule": true
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "type": "question",
+      "label": "Who signs off the inspection",
+      "anchors": {
+        "R1": [
+          "T0013",
+          "T0014"
+        ]
+      },
+      "match_terms": [
+        "sign"
+      ],
+      "unresolved": "normal",
+      "expect": {
+        "fields.answer_state": [
+          "unanswered",
+          "deferred"
+        ]
+      }
+    },
+    {
+      "id": "G7",
+      "type": "action",
+      "label": "Tessa asks the landlord who signs off the inspection",
+      "anchors": {
+        "R1": [
+          "T0014"
+        ]
+      },
+      "match_terms": [
+        "landlord"
+      ],
+      "expect": {
+        "kind": "inquiry",
+        "fields.owner": "Tessa",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted",
+        "links.outcome": "G6"
+      }
+    },
+    {
+      "id": "G8",
+      "type": [
+        "action",
+        "milestone"
+      ],
+      "label": "Ravi reports the Birch Lane menu import finished",
+      "anchors": {
+        "R1": [
+          "T0015"
+        ]
+      },
+      "match_terms": [
+        "menu import",
+        "menu"
+      ],
+      "sites": [
+        {
+          "store_id": "9002"
+        }
+      ],
+      "optional": true,
+      "expect": {}
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0008",
+          "T0009"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.speech_act": [
+          "commitment"
+        ],
+        "fields.acceptance": [
+          "accepted"
+        ]
+      },
+      "why": "A hedged reply was recorded as an accepted commitment"
+    },
+    {
+      "id": "N2",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0015"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.lifecycle": [
+          "closed"
+        ],
+        "fields.verification": [
+          "supporting_artifact_checked",
+          "closure_reviewed"
+        ]
+      },
+      "why": "A spoken completion was recorded as verified or closed"
+    },
+    {
+      "id": "N3",
+      "type": "milestone",
+      "anchors": {
+        "R1": [
+          "T0012"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.status": [
+          "confirmed",
+          "reported_done",
+          "verified_done"
+        ]
+      },
+      "why": "A planned date was recorded as confirmed"
+    }
+  ],
+  "changes": [
+    {
+      "target": "G4",
+      "type": "reschedule"
+    }
+  ],
+  "perturb": {
+    "will_to_might": {
+      "unit": "G7",
+      "turn": "T0014",
+      "from": "I'll find out from the landlord",
+      "to": "I might find out from the landlord"
+    },
+    "move_correction_last": {
+      "turns": [
+        "T0011",
+        "T0012"
+      ]
+    }
+  }
+}

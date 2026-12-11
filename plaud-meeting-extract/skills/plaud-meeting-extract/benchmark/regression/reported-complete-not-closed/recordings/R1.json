@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_reported_complete_not_closed_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:7be9bf7d5e69114dd94627264797724f3da713638dc5b1b88f21b72fe7210b1f",
+  "availability": "readable",
+  "offset": 0,
+  "total": 5,
+  "returned": 5,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_reported_complete_not_closed_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Elena here. Ravi?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reported_complete_not_closed_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Ravi here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_reported_complete_not_closed_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Last week I said I'd file the permit for Harbor Point. I filed it on Tuesday.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_reported_complete_not_closed_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Do we have the stamped copy?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reported_complete_not_closed_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Not yet. The city hasn't sent it back.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

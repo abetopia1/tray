@@ -1,0 +1,159 @@
+{
+ "$comment": "Verified, dated context for one environment. It resolves references. It never supplies a commitment.",
+ "type": "object",
+ "required": [
+  "schema",
+  "environment_id",
+  "as_of",
+  "verified_by",
+  "people",
+  "sites"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "mx.context_pack/1"
+  },
+  "environment_id": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "verified_by": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "people": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "org": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "role": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "responsibilities": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "sites": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "store_id",
+     "name"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "store_id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "timezone": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "glossary": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "term",
+     "meaning"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "term": {
+      "type": "string"
+     },
+     "meaning": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "program_rules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "rule",
+     "as_of",
+     "source"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "rule": {
+      "type": "string"
+     },
+     "as_of": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

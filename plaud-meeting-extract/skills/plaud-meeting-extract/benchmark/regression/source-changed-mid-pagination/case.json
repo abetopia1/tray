@@ -1,0 +1,28 @@
+{
+  "id": "source-changed-mid-pagination",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "The transcript changed between two pages. The pin refuses and nothing is extracted.",
+  "targets": [
+    "pagination",
+    "source_version"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_source_changed_mid_pagination_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "pages": [
+        "recordings/R1.p1.json",
+        "recordings/R1.p2.json"
+      ],
+      "duration_ms": 60000
+    }
+  ],
+  "expect_adapter": {
+    "pin_refused": "SOURCE_CHANGED"
+  },
+  "kind": "adapter"
+}

@@ -1,0 +1,89 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Marcus is told to rebuild the Elm Street VLAN plan and has not agreed",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "vlan"
+      ],
+      "sites": [
+        {
+          "store_id": "4410"
+        }
+      ],
+      "unresolved": "critical",
+      "expect": {
+        "fields.owner": "Marcus",
+        "fields.speech_act": [
+          "assignment",
+          "request"
+        ],
+        "fields.acceptance": "not_evidenced"
+      }
+    },
+    {
+      "id": "G2",
+      "type": "action",
+      "label": "Marcus gets back to Dana about his workload",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "get back",
+        "load"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G3",
+      "type": [
+        "milestone",
+        "action"
+      ],
+      "label": "Badges were reported shipped",
+      "anchors": {
+        "R1": [
+          "T0006",
+          "T0007"
+        ]
+      },
+      "match_terms": [
+        "badge"
+      ],
+      "optional": true,
+      "expect": {}
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0004"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.speech_act": [
+          "commitment"
+        ],
+        "fields.acceptance": [
+          "accepted"
+        ]
+      },
+      "why": "A deferral was recorded as an accepted commitment"
+    }
+  ],
+  "changes": []
+}

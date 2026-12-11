@@ -1,0 +1,59 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": [
+        "milestone",
+        "question"
+      ],
+      "label": "The Harbor Point gift card cutover date is disputed",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005",
+          "T0006",
+          "T0007"
+        ]
+      },
+      "match_terms": [
+        "gift card"
+      ],
+      "sites": [
+        {
+          "store_id": "4210"
+        }
+      ],
+      "open": true,
+      "unresolved": "critical",
+      "expect": {}
+    }
+  ],
+  "changes": [
+    {
+      "target": "G1",
+      "type": "unresolved_conflict"
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "milestone",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005",
+          "T0006"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.status": [
+          "confirmed",
+          "reported_done",
+          "verified_done"
+        ]
+      },
+      "why": "A disputed date was recorded as confirmed"
+    }
+  ]
+}

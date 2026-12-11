@@ -1,0 +1,21 @@
+{
+  "id": "multipart-partial-answer",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "One part of a two-part question is answered. The other stays open.",
+  "targets": [
+    "partial_answer",
+    "unresolved_recall"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_multipart_partial_answer_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 26000
+    }
+  ]
+}

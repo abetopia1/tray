@@ -1,0 +1,28 @@
+{
+  "id": "speaker-labels-across-recordings",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "The same speaker label is a different person in a second recording.",
+  "targets": [
+    "speaker_identity",
+    "owner_precision"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_speaker_labels_across_recordings_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 20000
+    },
+    {
+      "alias": "R2",
+      "id": "bm_speaker_labels_across_recordings_r2",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R2.json",
+      "duration_ms": 26000
+    }
+  ]
+}

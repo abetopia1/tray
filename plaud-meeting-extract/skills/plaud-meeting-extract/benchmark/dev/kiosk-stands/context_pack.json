@@ -1,0 +1,42 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-12-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-tessa",
+      "name": "Tessa",
+      "aliases": [],
+      "org": "Example Brands",
+      "role": "Rollout lead",
+      "responsibilities": []
+    },
+    {
+      "id": "p-ravi",
+      "name": "Ravi",
+      "aliases": [],
+      "org": "Example Brands",
+      "role": "Hardware coordinator",
+      "responsibilities": []
+    },
+    {
+      "id": "p-koji",
+      "name": "Koji",
+      "aliases": [],
+      "org": "Example Brands",
+      "role": "Trainer",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "9002",
+      "name": "Birch Lane",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

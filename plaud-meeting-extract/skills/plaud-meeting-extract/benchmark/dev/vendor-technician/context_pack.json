@@ -1,0 +1,41 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-12-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-alex",
+      "name": "Alex",
+      "aliases": [],
+      "org": "Example Brands",
+      "role": "Implementation lead",
+      "responsibilities": [
+        "vendor coordination"
+      ]
+    },
+    {
+      "id": "p-priya",
+      "name": "Priya",
+      "aliases": [],
+      "org": "Example Brands",
+      "role": "Network analyst",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "9001",
+      "name": "Cedar Falls",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "cut sheet",
+      "meaning": "The wiring and port plan for a site."
+    }
+  ],
+  "program_rules": []
+}

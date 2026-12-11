@@ -1,0 +1,13 @@
+{
+  "schema": "mx.targets/1",
+  "basis": "The first three targets were proposed in the audit that specified this tool. They are targets. No run has shown the tool meets them.",
+  "gates": [
+    {"metric": "accepted_commitment_precision", "min": 0.98, "min_n": 30},
+    {"metric": "named_owner_precision", "min": 0.99, "min_n": 30},
+    {"metric": "critical_unresolved_recall", "min": 0.95, "min_n": 20},
+    {"metric": "mechanical_citation_validity", "min": 1.0, "min_n": 1},
+    {"metric": "false_closure", "max": 0.0, "min_n": 1},
+    {"metric": "trap_hits", "max": 0.0, "min_n": 1},
+    {"metric": "adapter_checks", "min": 1.0, "min_n": 1}
+  ]
+}

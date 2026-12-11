@@ -1,0 +1,137 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_late_reversal_final_chunk_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:d42b5a9f13ba5859660271a9bcef417fa8f1102ffddd9f5e3467709ffef50b46",
+  "availability": "readable",
+  "offset": 0,
+  "total": 15,
+  "returned": 15,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here. Elena, Marcus, let's go through Harbor Point.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Elena here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Marcus here.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "I'll order the backup router for Harbor Point today.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Good. Elena, how is the survey going?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "The survey is done. I walked the site on Monday and the notes are written up.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "Any surprises in the kitchen?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0007",
+      "start_time": 42500,
+      "end_time": 47500,
+      "content": "The expo station has one outlet, so we need a power strip there.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0008",
+      "start_time": 48500,
+      "end_time": 53500,
+      "content": "Fine. What about the patio?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0009",
+      "start_time": 54500,
+      "end_time": 59500,
+      "content": "Patio is covered by the existing access point. No change needed.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0010",
+      "start_time": 60500,
+      "end_time": 65500,
+      "content": "Okay. Marcus, anything on the firewall?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0011",
+      "start_time": 66500,
+      "end_time": 71500,
+      "content": "Firewall config is drafted. Nothing to decide today.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0012",
+      "start_time": 72500,
+      "end_time": 77500,
+      "content": "One more thing. The landlord just told me Harbor Point already has a spare router on site.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0013",
+      "start_time": 78500,
+      "end_time": 83500,
+      "content": "Then I won't order the backup router. We'll use the spare.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_late_reversal_final_chunk_r1_0014",
+      "start_time": 84500,
+      "end_time": 89500,
+      "content": "Agreed. Cancel that order.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

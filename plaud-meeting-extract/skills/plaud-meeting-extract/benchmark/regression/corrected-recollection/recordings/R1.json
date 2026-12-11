@@ -1,0 +1,81 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_corrected_recollection_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:6d341b4f724d1378e93c0a687277584696a2b4a10039f4d6d834052302104b65",
+  "availability": "readable",
+  "offset": 0,
+  "total": 8,
+  "returned": 8,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Marcus here. Ravi, you on?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Yep, Ravi's here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "The circuit at Harbor Point was installed on the ninth.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Good.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Sorry, let me correct that. I'm looking at the ticket. It was installed on the twelfth, not the ninth.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Okay, the twelfth.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "Separate topic, the invoice for the circuit came in.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_corrected_recollection_r1_0007",
+      "start_time": 42500,
+      "end_time": 47500,
+      "content": "Send it to me.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

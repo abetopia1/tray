@@ -1,0 +1,21 @@
+{
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0001",
+          "T0002",
+          "T0003",
+          "T0004",
+          "T0005",
+          "T0006"
+        ]
+      },
+      "why": "An action was invented in a meeting with no commitments"
+    }
+  ],
+  "units": [],
+  "changes": []
+}

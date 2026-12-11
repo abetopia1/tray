@@ -1,0 +1,35 @@
+{
+  "id": "duplicate-recording",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "The same meeting was uploaded twice. Its commitment is counted once.",
+  "targets": [
+    "duplicate_detection",
+    "record_precision"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_duplicate_recording_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 26000
+    },
+    {
+      "alias": "R2",
+      "id": "bm_duplicate_recording_r2",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R2.json",
+      "duration_ms": 26000
+    }
+  ],
+  "expect_adapter": {
+    "duplicate_of": {
+      "R2": [
+        "bm_duplicate_recording_r1"
+      ]
+    }
+  }
+}

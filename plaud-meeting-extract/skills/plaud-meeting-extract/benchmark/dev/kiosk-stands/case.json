@@ -1,0 +1,29 @@
+{
+  "id": "kiosk-stands",
+  "split": "dev",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "A development case no prompt quotes. An inquiry and its outcome, a request nobody accepted, a reschedule, a date rule with no anchor, an open question and a reported completion.",
+  "targets": [
+    "inquiry_outcome",
+    "acceptance",
+    "reschedule",
+    "conditional_date",
+    "reported_completion"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "f_dev_kiosk_stands",
+      "file": "transcript.json",
+      "start_at": "2026-12-09T15:00:00.000000",
+      "duration_ms": 97000
+    }
+  ],
+  "expect_adapter": {
+    "abrupt_ending": {
+      "R1": false
+    }
+  }
+}

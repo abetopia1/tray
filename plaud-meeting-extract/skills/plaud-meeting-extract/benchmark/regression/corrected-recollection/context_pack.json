@@ -1,0 +1,38 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-03-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-marcus",
+      "name": "Marcus Bell",
+      "aliases": [
+        "Marcus"
+      ],
+      "org": "Northwind Grill",
+      "role": "Network analyst",
+      "responsibilities": []
+    },
+    {
+      "id": "p-ravi",
+      "name": "Ravi Shah",
+      "aliases": [
+        "Ravi"
+      ],
+      "org": "Northwind Grill",
+      "role": "Finance",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "4210",
+      "name": "Harbor Point",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

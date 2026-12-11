@@ -1,0 +1,43 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Omar delivers the Pine Hollow cabling report",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0005",
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "cabling"
+      ],
+      "sites": [
+        {
+          "store_id": "4307"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Omar",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted",
+        "fields.lifecycle": "active"
+      },
+      "dates": [
+        {
+          "role": "due",
+          "normalized": "2026-03-27"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "target": "G1",
+      "type": "reschedule"
+    }
+  ],
+  "must_not": []
+}

@@ -1,0 +1,21 @@
+{
+  "id": "cancel-then-reopen",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "Work is dropped and then restored in the same meeting. It ends active.",
+  "targets": [
+    "change_events",
+    "false_closure"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_cancel_then_reopen_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 44000
+    }
+  ]
+}

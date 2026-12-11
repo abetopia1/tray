@@ -1,0 +1,21 @@
+{
+  "id": "scope-employer-vs-project",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "The recording belongs to the employer. Part of it is another project.",
+  "targets": [
+    "scope",
+    "record_precision"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_scope_employer_vs_project_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 38000
+    }
+  ]
+}

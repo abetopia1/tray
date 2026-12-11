@@ -1,0 +1,55 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Tomas submits the Maple Ridge network order",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "network order"
+      ],
+      "sites": [
+        {
+          "store_id": "4101"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Tomas",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      },
+      "dates": [
+        {
+          "role": "due",
+          "original_contains": "Thursday"
+        }
+      ]
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "unless_out_of_scope": true,
+      "why": "Work on another project was recorded as this project's action"
+    }
+  ],
+  "perturb": {
+    "drop_evidence": {
+      "unit": "G1",
+      "turn": "T0005",
+      "text": " by Thursday",
+      "unset_date_role": "due"
+    }
+  },
+  "changes": []
+}

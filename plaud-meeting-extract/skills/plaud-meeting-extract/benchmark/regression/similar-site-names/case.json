@@ -1,0 +1,20 @@
+{
+  "id": "similar-site-names",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "A spoken site name fits two stores. The site stays ambiguous.",
+  "targets": [
+    "site_correctness"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_similar_site_names_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 32000
+    }
+  ]
+}

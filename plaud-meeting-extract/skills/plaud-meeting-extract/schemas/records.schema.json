@@ -1,0 +1,896 @@
+{
+ "$comment": "Draft and final records. The draft pass writes stage 'draft'. Reconciliation writes stage 'final' and adds support verdicts.",
+ "type": "object",
+ "required": [
+  "schema",
+  "stage",
+  "run_id",
+  "environment_id",
+  "evidence",
+  "records"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "mx.records/1"
+  },
+  "stage": {
+   "enum": [
+    "draft",
+    "final"
+   ]
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "environment_id": {
+   "type": "string"
+  },
+  "chunks_processed": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "speakers": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "additionalProperties": {
+     "$ref": "#/definitions/speaker"
+    }
+   }
+  },
+  "evidence": {
+   "type": "object",
+   "patternProperties": {
+    "^E[0-9]+$": {
+     "$ref": "#/definitions/evidence"
+    }
+   },
+   "additionalProperties": false
+  },
+  "records": {
+   "type": "array",
+   "items": {
+    "$ref": "#/definitions/record"
+   }
+  },
+  "changes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/definitions/change"
+   }
+  },
+  "source_checks": {
+   "type": "object",
+   "additionalProperties": {
+    "$ref": "#/definitions/source_check"
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "definitions": {
+  "evidence": {
+   "type": "object",
+   "required": [
+    "rec",
+    "turn",
+    "quote"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "rec": {
+     "type": "string",
+     "pattern": "^R[0-9]+$"
+    },
+    "turn": {
+     "type": "string",
+     "pattern": "^T[0-9]{4,}$"
+    },
+    "quote": {
+     "type": "string",
+     "minLength": 2
+    },
+    "speaker": {
+     "type": "string"
+    },
+    "ts": {
+     "type": "number"
+    },
+    "reading": {
+     "enum": [
+      "raw",
+      "corrected"
+     ]
+    },
+    "correction_id": {
+     "type": "string"
+    }
+   }
+  },
+  "speaker": {
+   "type": "object",
+   "required": [
+    "person",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "person": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "person_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "basis": {
+     "enum": [
+      "plaud_label",
+      "self_identified",
+      "addressed_by_name",
+      "context_roster",
+      "unknown"
+     ]
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "cell": {
+   "type": "object",
+   "required": [
+    "value",
+    "basis"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {},
+    "basis": {
+     "enum": [
+      "transcript",
+      "context_pack",
+      "not_stated",
+      "not_applicable",
+      "correction",
+      "reference"
+     ]
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "support": {
+     "type": "object",
+     "required": [
+      "verdict"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "verdict": {
+       "enum": [
+        "supports",
+        "partial",
+        "unsupported"
+       ]
+      },
+      "risk": {
+       "enum": [
+        "none",
+        "rejected_proposal",
+        "speculation",
+        "other_entity",
+        "negated",
+        "hypothetical",
+        "question",
+        "third_party_report"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "unknown": {
+     "type": "object",
+     "required": [
+      "why",
+      "resolve_with",
+      "look_at"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "why": {
+       "type": "string",
+       "minLength": 3
+      },
+      "resolve_with": {
+       "type": "string",
+       "minLength": 3
+      },
+      "look_at": {
+       "type": "string",
+       "minLength": 2
+      }
+     }
+    },
+    "text": {
+     "type": "string"
+    },
+    "rule": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ref": {
+     "type": "string"
+    },
+    "speaker": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "person_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "identity": {
+     "enum": [
+      "named_in_speech",
+      "speaker_resolved",
+      "speaker_unresolved",
+      "role_only",
+      "unknown"
+     ]
+    },
+    "by": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "date": {
+   "type": "object",
+   "required": [
+    "role",
+    "date_type",
+    "original",
+    "normalized",
+    "precision",
+    "evidence"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "role": {
+     "type": "string"
+    },
+    "date_type": {
+     "type": "string"
+    },
+    "original": {
+     "type": "string",
+     "minLength": 1
+    },
+    "normalized": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "precision": {
+     "enum": [
+      "datetime",
+      "day",
+      "week",
+      "month",
+      "relative",
+      "unknown"
+     ]
+    },
+    "tz_basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ambiguity": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "rule": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "anchor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "anchor_resolved": {
+     "type": "boolean"
+    },
+    "resolution_basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "conversions": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "tz",
+       "value"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "tz": {
+        "type": "string"
+       },
+       "value": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "support": {
+     "type": "object",
+     "required": [
+      "verdict"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "verdict": {
+       "enum": [
+        "supports",
+        "partial",
+        "unsupported"
+       ]
+      },
+      "risk": {
+       "enum": [
+        "none",
+        "rejected_proposal",
+        "speculation",
+        "other_entity",
+        "negated",
+        "hypothetical",
+        "question",
+        "third_party_report"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "quantity": {
+   "type": "object",
+   "required": [
+    "original",
+    "operator",
+    "value",
+    "evidence"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "original": {
+     "type": "string",
+     "minLength": 1
+    },
+    "operator": {
+     "enum": [
+      "=",
+      ">",
+      ">=",
+      "<",
+      "<=",
+      "~"
+     ]
+    },
+    "value": {
+     "type": [
+      "number",
+      "string"
+     ]
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "currency": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "price_basis": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "exceptions": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "support": {
+     "type": "object",
+     "required": [
+      "verdict"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "verdict": {
+       "enum": [
+        "supports",
+        "partial",
+        "unsupported"
+       ]
+      },
+      "risk": {
+       "enum": [
+        "none",
+        "rejected_proposal",
+        "speculation",
+        "other_entity",
+        "negated",
+        "hypothetical",
+        "question",
+        "third_party_report"
+       ]
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "site": {
+   "type": "object",
+   "required": [
+    "as_spoken",
+    "match",
+    "evidence"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "store_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "name": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "as_spoken": {
+     "type": "string",
+     "minLength": 1
+    },
+    "match": {
+     "enum": [
+      "verified",
+      "unverified",
+      "ambiguous"
+     ]
+    },
+    "evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "record": {
+   "type": "object",
+   "required": [
+    "id",
+    "type",
+    "statement",
+    "fields"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[ADQIPM]-[0-9]{3,}$"
+    },
+    "type": {
+     "enum": [
+      "action",
+      "decision",
+      "question",
+      "issue",
+      "dependency",
+      "milestone"
+     ]
+    },
+    "kind": {
+     "enum": [
+      "deliverable",
+      "inquiry",
+      "decision_request",
+      "monitor"
+     ]
+    },
+    "statement": {
+     "type": "string",
+     "minLength": 5
+    },
+    "done_when": {
+     "type": "string"
+    },
+    "outcome_none_reason": {
+     "type": "string"
+    },
+    "group": {
+     "type": "string"
+    },
+    "parent": {
+     "type": "string"
+    },
+    "part": {
+     "type": "integer"
+    },
+    "workstream": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "scope": {
+     "type": "object",
+     "required": [
+      "project_relevant",
+      "basis"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "project_relevant": {
+       "enum": [
+        "yes",
+        "no",
+        "unknown"
+       ]
+      },
+      "basis": {
+       "type": "string"
+      }
+     }
+    },
+    "sites": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/site"
+     }
+    },
+    "fields": {
+     "type": "object",
+     "additionalProperties": {
+      "$ref": "#/definitions/cell"
+     }
+    },
+    "dates": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/date"
+     }
+    },
+    "quantities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/quantity"
+     }
+    },
+    "links": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "blocks": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "blocked_by": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "outcome": {
+       "type": "string"
+      },
+      "depends_on": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "related": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "times": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "event_time": {
+       "type": "object",
+       "required": [
+        "text"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "text": {
+         "type": "string"
+        },
+        "normalized": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "evidence": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "pattern": "^E[0-9]+$"
+         }
+        }
+       }
+      }
+     }
+    },
+    "review": {
+     "type": "object",
+     "required": [
+      "state"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "state": {
+       "enum": [
+        "ready_for_review",
+        "unresolved_field",
+        "conflicting_evidence"
+       ]
+      },
+      "fields": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "note": {
+       "type": "string"
+      }
+     }
+    },
+    "carryover_of": {
+     "type": "string"
+    }
+   }
+  },
+  "change": {
+   "type": "object",
+   "required": [
+    "id",
+    "target",
+    "type",
+    "fields"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^C-[0-9]{3,}$"
+    },
+    "target": {
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "reschedule",
+      "corrected_recollection",
+      "clarification",
+      "reassignment",
+      "cancellation",
+      "reopening",
+      "unresolved_conflict"
+     ]
+    },
+    "fields": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "before": {},
+    "after": {},
+    "original_evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "changing_evidence": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^E[0-9]+$"
+     }
+    },
+    "competing": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "evidence"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {},
+       "evidence": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^E[0-9]+$"
+        }
+       },
+       "asserted_by": {
+        "type": [
+         "string",
+         "null"
+        ]
+       }
+      }
+     }
+    },
+    "effective": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "normalized": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "source_check": {
+   "type": "object",
+   "required": [
+    "record",
+    "field",
+    "source",
+    "value",
+    "as_of",
+    "agrees"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "record": {
+     "type": "string"
+    },
+    "field": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "tool": {
+     "type": "string"
+    },
+    "value": {},
+    "as_of": {
+     "type": "string"
+    },
+    "agrees": {
+     "enum": [
+      "yes",
+      "no",
+      "not_comparable"
+     ]
+    },
+    "authority": {
+     "type": "string"
+    },
+    "verification_required": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

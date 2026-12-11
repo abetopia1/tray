@@ -1,0 +1,47 @@
+{
+  "tool_input": {
+    "file_id": "bm_source_changed_mid_pagination_r1",
+    "cursor": "cursor-page-2"
+  },
+  "tool_response": {
+    "schema_version": "1",
+    "file_id": "bm_source_changed_mid_pagination_r1",
+    "content_type": "transaction",
+    "block": "transaction",
+    "content_fingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "availability": "readable",
+    "offset": 3,
+    "total": 6,
+    "returned": 3,
+    "limit": 500,
+    "next_cursor": null,
+    "complete": true,
+    "processing_status": "unknown",
+    "segments": [
+      {
+        "segment_uid": "bm_source_changed_mid_pagination_r1_0003",
+        "start_time": 18500,
+        "end_time": 23500,
+        "content": "The signage proof is approved.",
+        "speaker": "Speaker 2",
+        "original_speaker": "Speaker 2"
+      },
+      {
+        "segment_uid": "bm_source_changed_mid_pagination_r1_0004",
+        "start_time": 24500,
+        "end_time": 29500,
+        "content": "Good. Second item is staffing.",
+        "speaker": "Speaker 1",
+        "original_speaker": "Speaker 1"
+      },
+      {
+        "segment_uid": "bm_source_changed_mid_pagination_r1_0005",
+        "start_time": 30500,
+        "end_time": 35500,
+        "content": "Nothing new on staffing.",
+        "speaker": "Speaker 2",
+        "original_speaker": "Speaker 2"
+      }
+    ]
+  }
+}

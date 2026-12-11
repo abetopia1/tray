@@ -1,0 +1,83 @@
+{
+  "schema_version": "1",
+  "file_id": "f_dev_vendor_technician",
+  "content_type": "transaction",
+  "object_id": "o_dev1",
+  "content_version": null,
+  "content_fingerprint": "sha256:b5342e5a885d633a7b60cf08708b8b9331597874e80c8ab26122841c17b3fbfe",
+  "availability": "readable",
+  "offset": 0,
+  "total": 8,
+  "returned": 8,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "block": "transaction",
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "f_dev_vendor_technician_5_49",
+      "start_time": 500,
+      "end_time": 4900,
+      "content": "Morning everyone, this is Alex. Priya, are you on?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_53_71",
+      "start_time": 5300,
+      "end_time": 7180,
+      "content": "Yes, I'm here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_75_128",
+      "start_time": 7580,
+      "end_time": 12890,
+      "content": "For Cedar Falls, I will ask the vendor to confirm a technician.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_132_174",
+      "start_time": 13290,
+      "end_time": 17410,
+      "content": "Can you also get me the cut sheet by Thursday?",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_178_196",
+      "start_time": 17810,
+      "end_time": 19690,
+      "content": "I can do that.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_200_242",
+      "start_time": 20090,
+      "end_time": 24280,
+      "content": "And do we know if the network closet has power?",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_246_312",
+      "start_time": 24680,
+      "end_time": 31250,
+      "content": "I sent the request to the vendor this morning. We have not received confirmation.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "f_dev_vendor_technician_316_347",
+      "start_time": 31650,
+      "end_time": 34720,
+      "content": "Not sure about the power. Let's",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

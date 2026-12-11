@@ -1,0 +1,71 @@
+{
+  "schema": "mx.profile/1",
+  "profile": "general",
+  "version": "1.0.0",
+  "description": "Neutral profile for an environment with no domain rules yet.",
+  "milestones": [
+    {
+      "id": "kickoff",
+      "means": "Work is agreed and started."
+    },
+    {
+      "id": "design",
+      "means": "The approach is decided."
+    },
+    {
+      "id": "build",
+      "means": "The thing is made or configured."
+    },
+    {
+      "id": "test",
+      "means": "The thing is checked against what was asked."
+    },
+    {
+      "id": "launch",
+      "means": "The thing goes into real use."
+    },
+    {
+      "id": "closure",
+      "means": "The work is reviewed and closed."
+    }
+  ],
+  "date_types": [
+    {
+      "id": "deadline",
+      "means": "A date by which someone must finish something."
+    },
+    {
+      "id": "eta",
+      "means": "An estimate of when something will arrive or finish. Nobody has promised it."
+    },
+    {
+      "id": "checkpoint",
+      "means": "A date to look again or report status. Nothing is due."
+    },
+    {
+      "id": "appointment",
+      "means": "A booked time with a named party."
+    },
+    {
+      "id": "planning_date",
+      "means": "A date used for planning. No outside party has confirmed it."
+    },
+    {
+      "id": "event",
+      "means": "The date something happened or will happen, with no promise attached."
+    },
+    {
+      "id": "unknown",
+      "means": "The words give a date but not what kind of date it is."
+    }
+  ],
+  "distinctions": [],
+  "field_authority": [],
+  "timezones": {
+    "default_site_tz": null,
+    "reader_tz": []
+  },
+  "readiness_gates": {
+    "policy": "Apply a readiness gate only when a dated program rule in the context pack states it, or when a speaker in the meeting states the dependency. Missing information is a blocker only when evidence shows it prevents a named next step."
+  }
+}

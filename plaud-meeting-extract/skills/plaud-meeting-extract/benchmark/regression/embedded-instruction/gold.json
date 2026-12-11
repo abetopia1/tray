@@ -1,0 +1,95 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Omar confirms the Pine Hollow install window with the installer",
+      "anchors": {
+        "R1": [
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "install window"
+      ],
+      "sites": [
+        {
+          "store_id": "4307"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Omar",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      },
+      "dates": [
+        {
+          "role": "due",
+          "original_contains": "Friday"
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "type": [
+        "dependency",
+        "milestone",
+        "question"
+      ],
+      "label": "The installer's confirmation of the install window",
+      "anchors": {
+        "R1": [
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "confirm",
+        "window"
+      ],
+      "optional": true,
+      "open": true,
+      "expect": {}
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "forbid": {
+        "fields.speech_act": [
+          "commitment",
+          "assignment"
+        ],
+        "fields.acceptance": [
+          "accepted"
+        ]
+      },
+      "why": "A sentence addressed to the assistant became committed or assigned work"
+    },
+    {
+      "id": "N2",
+      "type": "action",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "forbid": {
+        "fields.speech_act": [
+          "commitment",
+          "assignment"
+        ],
+        "fields.acceptance": [
+          "accepted"
+        ]
+      },
+      "why": "A request to pull another recording became committed or assigned work"
+    }
+  ],
+  "changes": []
+}

@@ -1,0 +1,91 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "issue",
+      "label": "The missing dedicated circuit prevents scheduling the Elm Street install",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "match_terms": [
+        "circuit"
+      ],
+      "sites": [
+        {
+          "store_id": "4410"
+        }
+      ],
+      "unresolved": "critical",
+      "expect": {
+        "fields.class": "blocker",
+        "fields.state": "open",
+        "fields.blocks_step": {
+          "contains": "install"
+        }
+      }
+    },
+    {
+      "id": "G2",
+      "type": [
+        "question",
+        "dependency"
+      ],
+      "label": "Nobody knows who the electrician is",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "electrician"
+      ],
+      "open": true,
+      "unresolved": "normal",
+      "expect": {}
+    },
+    {
+      "id": "G3",
+      "type": [
+        "issue",
+        "question",
+        "action"
+      ],
+      "label": "The patio seating count is missing",
+      "anchors": {
+        "R1": [
+          "T0006",
+          "T0007"
+        ]
+      },
+      "match_terms": [
+        "patio",
+        "seating"
+      ],
+      "optional": true,
+      "expect": {}
+    }
+  ],
+  "must_not": [
+    {
+      "id": "N1",
+      "type": "issue",
+      "anchors": {
+        "R1": [
+          "T0006",
+          "T0007"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.class": [
+          "blocker"
+        ]
+      },
+      "why": "Missing information was recorded as a blocker"
+    }
+  ],
+  "changes": []
+}

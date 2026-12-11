@@ -1,0 +1,41 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_source_changed_mid_pagination_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 3,
+  "limit": 500,
+  "next_cursor": "cursor-page-2",
+  "complete": false,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_source_changed_mid_pagination_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Omar here. Starting the weekly.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_source_changed_mid_pagination_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Joy here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_source_changed_mid_pagination_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "First item is the Pine Hollow signage.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

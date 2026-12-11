@@ -1,0 +1,57 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_similar_site_names_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:1980be6621299cf16e152fb854dae4b05815d8acdbe14647d64df307040e737f",
+  "availability": "readable",
+  "offset": 0,
+  "total": 5,
+  "returned": 5,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_similar_site_names_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Joy here. Tomas?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_similar_site_names_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Tomas here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_similar_site_names_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "I'll reschedule the Maple install crew for next month.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_similar_site_names_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Which Maple, Ridge or Grove?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_similar_site_names_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "I need to check the work order. I'm not sure.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    }
+  ]
+}

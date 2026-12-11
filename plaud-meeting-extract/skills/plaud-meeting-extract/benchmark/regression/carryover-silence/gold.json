@@ -1,0 +1,49 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Ravi sends the updated Pine Hollow budget sheet",
+      "anchors": {
+        "R1": [
+          "T0003"
+        ]
+      },
+      "match_terms": [
+        "budget"
+      ],
+      "sites": [
+        {
+          "store_id": "4307"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Ravi",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      },
+      "dates": [
+        {
+          "role": "due",
+          "original_contains": "Friday"
+        }
+      ]
+    }
+  ],
+  "perturb": {
+    "will_to_might": {
+      "unit": "G1",
+      "turn": "T0003",
+      "from": "I'll send",
+      "to": "I might send"
+    },
+    "drop_evidence": {
+      "unit": "G1",
+      "turn": "T0003",
+      "text": " by Friday",
+      "unset_date_role": "due"
+    }
+  },
+  "must_not": [],
+  "changes": []
+}

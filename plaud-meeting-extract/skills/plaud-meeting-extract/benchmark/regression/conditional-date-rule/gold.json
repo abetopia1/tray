@@ -1,0 +1,61 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Lena readies the Maple Ridge menu build for review",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0004"
+        ]
+      },
+      "match_terms": [
+        "menu"
+      ],
+      "sites": [
+        {
+          "store_id": "4101"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Lena",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted"
+      },
+      "dates": [
+        {
+          "role": "due",
+          "normalized": null,
+          "rule": true
+        }
+      ],
+      "dates_absent": [
+        "due"
+      ]
+    },
+    {
+      "id": "G2",
+      "type": [
+        "dependency",
+        "issue",
+        "question"
+      ],
+      "label": "The signed tax form has not arrived",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "tax form"
+      ],
+      "open": true,
+      "unresolved": "critical",
+      "expect": {}
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}

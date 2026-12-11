@@ -1,0 +1,38 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-03-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-elena",
+      "name": "Elena Ruiz",
+      "aliases": [
+        "Elena"
+      ],
+      "org": "Northwind Grill",
+      "role": "Field operations",
+      "responsibilities": []
+    },
+    {
+      "id": "p-omar",
+      "name": "Omar Haddad",
+      "aliases": [
+        "Omar"
+      ],
+      "org": "Northwind Grill",
+      "role": "Installation coordinator",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "4307",
+      "name": "Pine Hollow",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

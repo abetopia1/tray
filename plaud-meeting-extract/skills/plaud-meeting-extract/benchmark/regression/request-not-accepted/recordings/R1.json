@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_request_not_accepted_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:1c428b75af627ed92442f073f5cc70e0ddc3db92bd60e3b34b300982c386a7ce",
+  "availability": "readable",
+  "offset": 0,
+  "total": 7,
+  "returned": 7,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here. Marcus, Omar, morning.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Marcus here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Omar here.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Marcus, I need you to rebuild the VLAN plan for Elm Street.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "I'm buried this week. Let me look at my load and get back to you.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Okay. Omar, any update on badges?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_request_not_accepted_r1_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "Badges shipped yesterday.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    }
+  ]
+}

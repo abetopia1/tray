@@ -1,0 +1,126 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Marcus orders the backup router for Harbor Point, later canceled",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0014",
+          "T0015"
+        ]
+      },
+      "match_terms": [
+        "router",
+        "order"
+      ],
+      "sites": [
+        {
+          "store_id": "4210"
+        }
+      ],
+      "expect": {
+        "fields.owner": "Marcus",
+        "fields.lifecycle": "canceled"
+      }
+    },
+    {
+      "id": "G2",
+      "type": "milestone",
+      "label": "The Harbor Point survey is reported done",
+      "anchors": {
+        "R1": [
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "survey"
+      ],
+      "expect": {
+        "fields.milestone_type": "survey",
+        "fields.status": "reported_done"
+      }
+    },
+    {
+      "id": "G3",
+      "type": [
+        "issue",
+        "action"
+      ],
+      "label": "The expo station needs a power strip",
+      "anchors": {
+        "R1": [
+          "T0008"
+        ]
+      },
+      "match_terms": [
+        "power strip",
+        "outlet"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G4",
+      "type": "decision",
+      "label": "Use the spare router already on site",
+      "anchors": {
+        "R1": [
+          "T0013",
+          "T0014",
+          "T0015"
+        ]
+      },
+      "match_terms": [
+        "spare"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G5",
+      "type": [
+        "action",
+        "milestone"
+      ],
+      "label": "Firewall configuration is drafted",
+      "anchors": {
+        "R1": [
+          "T0012"
+        ]
+      },
+      "match_terms": [
+        "firewall"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G6",
+      "type": [
+        "decision",
+        "milestone",
+        "issue"
+      ],
+      "label": "The patio needs no network change",
+      "anchors": {
+        "R1": [
+          "T0010"
+        ]
+      },
+      "match_terms": [
+        "patio"
+      ],
+      "optional": true,
+      "expect": {}
+    }
+  ],
+  "changes": [
+    {
+      "target": "G1",
+      "type": "cancellation"
+    }
+  ],
+  "must_not": []
+}

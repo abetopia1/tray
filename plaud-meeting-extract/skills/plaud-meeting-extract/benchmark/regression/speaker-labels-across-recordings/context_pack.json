@@ -1,0 +1,64 @@
+{
+  "schema": "mx.context_pack/1",
+  "environment_id": "{{ENV_ID}}",
+  "as_of": "2026-03-01",
+  "verified_by": "benchmark author",
+  "people": [
+    {
+      "id": "p-dana",
+      "name": "Dana Whitlock",
+      "aliases": [
+        "Dana"
+      ],
+      "org": "Northwind Grill",
+      "role": "Program lead",
+      "responsibilities": []
+    },
+    {
+      "id": "p-marcus",
+      "name": "Marcus Bell",
+      "aliases": [
+        "Marcus"
+      ],
+      "org": "Northwind Grill",
+      "role": "Network analyst",
+      "responsibilities": []
+    },
+    {
+      "id": "p-lena",
+      "name": "Lena Fischer",
+      "aliases": [
+        "Lena"
+      ],
+      "org": "Northwind Grill",
+      "role": "Menu configuration",
+      "responsibilities": []
+    },
+    {
+      "id": "p-joy",
+      "name": "Joy Okafor",
+      "aliases": [
+        "Joy"
+      ],
+      "org": "Northwind Grill",
+      "role": "Store operations",
+      "responsibilities": []
+    }
+  ],
+  "sites": [
+    {
+      "store_id": "4210",
+      "name": "Harbor Point",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    },
+    {
+      "store_id": "4410",
+      "name": "Elm Street",
+      "aliases": [],
+      "timezone": "America/Chicago"
+    }
+  ],
+  "glossary": [],
+  "program_rules": []
+}

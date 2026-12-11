@@ -1,0 +1,65 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_reassignment_date_unchanged_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:6c1d7d8cb895253e34adcfdeed05ab507fa10357a7a69d9a1ed851e513786dec",
+  "availability": "readable",
+  "offset": 0,
+  "total": 6,
+  "returned": 6,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_reassignment_date_unchanged_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Dana here. Joy, Tomas, thanks for joining.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reassignment_date_unchanged_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Joy here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_reassignment_date_unchanged_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "Tomas here.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    },
+    {
+      "segment_uid": "bm_reassignment_date_unchanged_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "I'll train the Maple Grove shift leads by April 3.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_reassignment_date_unchanged_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "Joy, you're out that week. Tomas, can you take the training instead?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_reassignment_date_unchanged_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Yes, I'll take it. Same date.",
+      "speaker": "Speaker 3",
+      "original_speaker": "Speaker 3"
+    }
+  ]
+}

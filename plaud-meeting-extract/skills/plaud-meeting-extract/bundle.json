@@ -1,0 +1,57 @@
+{
+  "bundle_version": "1.0.0",
+  "components": {
+    "core_instructions": {
+      "version": "1.0.0",
+      "files": [
+        "SKILL.md",
+        "references/reconcile.md",
+        "references/plaud.md"
+      ]
+    },
+    "prompts": {
+      "version": "1.0.0",
+      "files": [
+        "references/pass-inventory.md",
+        "references/pass-draft.md",
+        "references/record-model.md"
+      ]
+    },
+    "domain_profiles": {
+      "version": "1.0.0",
+      "files": [
+        "profiles/*.json"
+      ]
+    },
+    "schema": {
+      "version": "1.0.0",
+      "files": [
+        "schemas/*.json"
+      ]
+    },
+    "validators": {
+      "version": "1.0.0",
+      "files": [
+        "scripts/mx.py",
+        "scripts/mxlib/*.py"
+      ]
+    },
+    "source_adapter": {
+      "version": "1.0.0",
+      "files": [
+        "scripts/mxlib/plaud.py",
+        "scripts/hook_capture.py",
+        "scripts/hook_guard.py"
+      ]
+    },
+    "benchmark": {
+      "version": "1.0.0",
+      "files": [
+        "scripts/mx_eval.py",
+        "benchmark/rubric.md",
+        "benchmark/lock.json"
+      ]
+    }
+  },
+  "model_config": "Recorded per run with 'run-start --model'. The bundle does not pin a model."
+}

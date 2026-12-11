@@ -1,0 +1,139 @@
+{
+ "$comment": "Unresolved-item inventory. Written by the inventory pass from the pinned transcript alone.",
+ "type": "object",
+ "required": [
+  "schema",
+  "run_id",
+  "environment_id",
+  "evidence",
+  "items"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "mx.inventory/1"
+  },
+  "run_id": {
+   "type": "string"
+  },
+  "environment_id": {
+   "type": "string"
+  },
+  "chunks_processed": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "evidence": {
+   "type": "object",
+   "patternProperties": {
+    "^E[0-9]+$": {
+     "type": "object",
+     "required": [
+      "rec",
+      "turn",
+      "quote"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "rec": {
+       "type": "string",
+       "pattern": "^R[0-9]+$"
+      },
+      "turn": {
+       "type": "string",
+       "pattern": "^T[0-9]{4,}$"
+      },
+      "quote": {
+       "type": "string",
+       "minLength": 2
+      },
+      "speaker": {
+       "type": "string"
+      },
+      "ts": {
+       "type": "number"
+      },
+      "reading": {
+       "enum": [
+        "raw",
+        "corrected"
+       ]
+      },
+      "correction_id": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "additionalProperties": false
+  },
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "statement",
+     "evidence",
+     "why_unresolved"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^U-[0-9]{3,}$"
+     },
+     "kind": {
+      "enum": [
+       "open_question",
+       "pending_decision",
+       "unaccepted_request",
+       "unconfirmed_dependency",
+       "blocker",
+       "unowned_work",
+       "conditional_work",
+       "unconfirmed_date",
+       "conflict",
+       "unverified_completion",
+       "other"
+      ]
+     },
+     "statement": {
+      "type": "string",
+      "minLength": 5
+     },
+     "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "pattern": "^E[0-9]+$"
+      }
+     },
+     "why_unresolved": {
+      "type": "string",
+      "minLength": 5
+     },
+     "later_mentions_checked_through": {
+      "type": "string"
+     },
+     "critical": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "file_id": "bm_blocker_needs_evidence_r1",
+  "content_type": "transaction",
+  "block": "transaction",
+  "content_fingerprint": "sha256:e8cbd77e70b69fdd572acc71d635ebcd0cdd0a036e2824599e369b4fe46a9ba8",
+  "availability": "readable",
+  "offset": 0,
+  "total": 7,
+  "returned": 7,
+  "limit": 500,
+  "next_cursor": null,
+  "complete": true,
+  "processing_status": "unknown",
+  "segments": [
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0000",
+      "start_time": 500,
+      "end_time": 5500,
+      "content": "Marcus here. Joy?",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0001",
+      "start_time": 6500,
+      "end_time": 11500,
+      "content": "Joy here.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0002",
+      "start_time": 12500,
+      "end_time": 17500,
+      "content": "We can't schedule the Elm Street install until the electrician adds the dedicated circuit.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0003",
+      "start_time": 18500,
+      "end_time": 23500,
+      "content": "Do we know who the electrician is?",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0004",
+      "start_time": 24500,
+      "end_time": 29500,
+      "content": "No, the franchisee hasn't told us.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    },
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0005",
+      "start_time": 30500,
+      "end_time": 35500,
+      "content": "Also, I don't have the patio seating count.",
+      "speaker": "Speaker 2",
+      "original_speaker": "Speaker 2"
+    },
+    {
+      "segment_uid": "bm_blocker_needs_evidence_r1_0006",
+      "start_time": 36500,
+      "end_time": 41500,
+      "content": "That one doesn't hold anything up. Get it when you can.",
+      "speaker": "Speaker 1",
+      "original_speaker": "Speaker 1"
+    }
+  ]
+}

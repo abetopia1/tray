@@ -1,0 +1,21 @@
+{
+  "id": "corrected-recollection",
+  "split": "regression",
+  "layer": "synthetic",
+  "profile": "fuzzys-toast",
+  "project": "Point-of-sale rollout",
+  "description": "A speaker corrects a date they recalled wrongly. The corrected date stands.",
+  "targets": [
+    "change_events",
+    "date_correctness"
+  ],
+  "recordings": [
+    {
+      "alias": "R1",
+      "id": "bm_corrected_recollection_r1",
+      "start_at": "2026-03-16 15:00:00",
+      "file": "recordings/R1.json",
+      "duration_ms": 50000
+    }
+  ]
+}

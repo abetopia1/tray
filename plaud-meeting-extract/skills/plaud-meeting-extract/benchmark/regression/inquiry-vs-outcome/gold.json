@@ -1,0 +1,57 @@
+{
+  "units": [
+    {
+      "id": "G1",
+      "type": "action",
+      "label": "Dana checks with the landlord about roof access",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "landlord"
+      ],
+      "sites": [
+        {
+          "store_id": "4210"
+        }
+      ],
+      "expect": {
+        "kind": "inquiry",
+        "fields.owner": "Dana",
+        "fields.speech_act": "commitment",
+        "fields.acceptance": "accepted",
+        "fields.execution": "reported_complete",
+        "fields.lifecycle": "active",
+        "fields.verification": "transcript_report",
+        "links.outcome": "G2"
+      }
+    },
+    {
+      "id": "G2",
+      "type": [
+        "dependency",
+        "question",
+        "issue"
+      ],
+      "label": "Landlord permission for roof access is not granted yet",
+      "anchors": {
+        "R1": [
+          "T0003",
+          "T0005",
+          "T0006"
+        ]
+      },
+      "match_terms": [
+        "roof"
+      ],
+      "open": true,
+      "unresolved": "critical",
+      "expect": {}
+    }
+  ],
+  "must_not": [],
+  "changes": []
+}
