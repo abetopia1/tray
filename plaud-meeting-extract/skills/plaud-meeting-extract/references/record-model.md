@@ -293,6 +293,9 @@ it. The record holds the final state. The event holds how it got there.
 | `unresolved_field` | Named fields in `review.fields` could not be settled. The rest of the record stands |
 | `conflicting_evidence` | Named fields have competing statements |
 
+`review.fields` lists field names such as `owner`. A date is `dates:<role>`,
+for example `dates:due`. A name that is not in the record is rejected.
+
 ## Worked example
 
 The transcript:

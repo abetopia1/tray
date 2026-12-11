@@ -1,14 +1,14 @@
 {
   "bundle_version": "1.0.0",
-  "hash": "d01a4a9451aceda7",
+  "hash": "46a5b7054b6eca0d",
   "components": {
     "core_instructions": {
       "version": "1.0.0",
-      "hash": "8dbd9e3e024c0fc5"
+      "hash": "6c0f0fece8e5bb39"
     },
     "prompts": {
       "version": "1.0.0",
-      "hash": "2c4d842571b445ca"
+      "hash": "6608ce846916e89a"
     },
     "domain_profiles": {
       "version": "1.0.0",
@@ -20,7 +20,7 @@
     },
     "validators": {
       "version": "1.0.0",
-      "hash": "1921b96632f77ad0"
+      "hash": "9663e90c9829f980"
     },
     "source_adapter": {
       "version": "1.0.0",

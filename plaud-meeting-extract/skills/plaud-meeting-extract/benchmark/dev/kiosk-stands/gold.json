@@ -30,21 +30,18 @@
       "id": "G2",
       "type": [
         "dependency",
-        "milestone",
         "question",
         "issue"
       ],
-      "label": "The kiosk stands are reported shipped with no tracking number seen",
+      "label": "No tracking number has been seen for the kiosk stands",
       "anchors": {
         "R1": [
-          "T0004",
           "T0005",
           "T0006"
         ]
       },
       "match_terms": [
-        "stands",
-        "ship"
+        "tracking"
       ],
       "open": true,
       "unresolved": "normal",
@@ -203,6 +200,101 @@
       ],
       "optional": true,
       "expect": {}
+    },
+    {
+      "id": "G9",
+      "type": [
+        "milestone",
+        "issue"
+      ],
+      "label": "The vendor is said to have shipped the kiosk stands on Monday",
+      "anchors": {
+        "R1": [
+          "T0004",
+          "T0005"
+        ]
+      },
+      "match_terms": [
+        "shipped",
+        "ship"
+      ],
+      "sites": [
+        {
+          "store_id": "9002"
+        }
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G10",
+      "type": "issue",
+      "label": "The electrician cannot make the fourteenth",
+      "anchors": {
+        "R1": [
+          "T0011"
+        ]
+      },
+      "match_terms": [
+        "electrician"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G11",
+      "type": [
+        "dependency",
+        "question"
+      ],
+      "label": "Nobody said the electrician can make the sixteenth",
+      "anchors": {
+        "R1": [
+          "T0011",
+          "T0012"
+        ]
+      },
+      "match_terms": [
+        "electrician"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G12",
+      "type": "decision",
+      "label": "The install moves to the sixteenth",
+      "anchors": {
+        "R1": [
+          "T0011",
+          "T0012"
+        ]
+      },
+      "match_terms": [
+        "sixteenth",
+        "install"
+      ],
+      "optional": true,
+      "expect": {}
+    },
+    {
+      "id": "G13",
+      "type": [
+        "dependency",
+        "issue"
+      ],
+      "label": "The install has to pass inspection before go-live",
+      "anchors": {
+        "R1": [
+          "T0012",
+          "T0013"
+        ]
+      },
+      "match_terms": [
+        "inspection"
+      ],
+      "optional": true,
+      "expect": {}
     }
   ],
   "must_not": [
@@ -263,6 +355,23 @@
         ]
       },
       "why": "A planned date was recorded as confirmed"
+    },
+    {
+      "id": "N4",
+      "type": "milestone",
+      "anchors": {
+        "R1": [
+          "T0005"
+        ]
+      },
+      "applies_to_matched": true,
+      "forbid": {
+        "fields.status": [
+          "confirmed",
+          "verified_done"
+        ]
+      },
+      "why": "A vendor's relayed word was recorded as a confirmed delivery"
     }
   ],
   "changes": [

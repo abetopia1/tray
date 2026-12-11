@@ -339,19 +339,28 @@ def _check_cell(ctx, name, cell, spec):
         rep.err("UNKNOWN_REASON", where, "an unknown here needs 'unknown': why it is unknown, what would resolve it, "
                 "and where to look")
     if ctx["stage"] == "final" and ev:
-        support = cell.get("support")
-        if not support:
-            rep.err("SUPPORT_MISSING", where, "final records need a support verdict on every field that cites evidence")
-        elif support["verdict"] == "unsupported":
-            rep.err("UNSUPPORTED", where, "the support verdict says the evidence does not support this field. "
-                    "Correct the field or remove the claim.")
-        elif support["verdict"] == "partial":
-            review = record.get("review", {})
-            if review.get("state") == "ready_for_review" or name not in (review.get("fields") or []):
-                rep.err("PARTIAL_NOT_ROUTED", where, "partial support must set review.state to 'unresolved_field' "
-                        "and list this field in review.fields")
-        elif support.get("risk", "none") != "none" and not support.get("note"):
-            rep.err("RISK_NOTE", where, "a named interpretation risk needs a note saying why the field still stands")
+        _check_support(rep, record, where, cell.get("support"), {name}, "field that cites evidence")
+
+
+def review_fields(record):
+    """Names held for review. 'fields.owner' and 'owner' mean the same field."""
+    names = (record.get("review") or {}).get("fields") or []
+    return {n[7:] if n.startswith("fields.") else n for n in names}
+
+
+def _check_support(rep, record, where, support, keys, what):
+    if not support:
+        rep.err("SUPPORT_MISSING", where, f"final records need a support verdict on every {what}")
+    elif support["verdict"] == "unsupported":
+        rep.err("UNSUPPORTED", where, "the support verdict says the evidence does not support this value. "
+                "Correct it or remove the claim.")
+    elif support["verdict"] == "partial":
+        review = record.get("review") or {}
+        if review.get("state", "ready_for_review") == "ready_for_review" or not keys & review_fields(record):
+            rep.err("PARTIAL_NOT_ROUTED", where, "partial support must set review.state to 'unresolved_field' "
+                    f"and list {sorted(keys)[0]!r} in review.fields")
+    elif support.get("risk", "none") != "none" and not support.get("note"):
+        rep.err("RISK_NOTE", where, "a named interpretation risk needs a note saying why the value still stands")
 
 
 def _check_record(ctx):
@@ -387,6 +396,10 @@ def _check_record(ctx):
     review = record.get("review") or {}
     if review.get("state") in ("unresolved_field", "conflicting_evidence") and not review.get("fields"):
         rep.err("REVIEW", f"{rid}.review", "name the affected fields so only they are held")
+    known = set(fields) | {"dates"} | {f"dates:{d['role']}" for d in record.get("dates") or []}
+    for name in sorted(review_fields(record) - known):
+        rep.err("REVIEW", f"{rid}.review", f"'{name}' is not a field of this record. Use a field name such as "
+                "'owner', or 'dates:<role>' for a date.")
 
     {"action": _rules_action, "decision": _rules_decision, "question": _rules_question,
      "issue": _rules_issue, "dependency": _rules_dependency, "milestone": _rules_milestone}[rtype](ctx, fields)
@@ -611,8 +624,8 @@ def _check_dates(ctx):
                 rep.err("DATE_TZ", where, "a clock time needs a timezone basis, or 'ambiguity' saying the zone was not stated")
         for conv in date.get("conversions") or []:
             _check_conversion(rep, where, date, conv)
-        if ctx["stage"] == "final" and not date.get("support"):
-            rep.err("SUPPORT_MISSING", where, "final records need a support verdict on every date")
+        if ctx["stage"] == "final":
+            _check_support(rep, record, where, date.get("support"), {f"dates:{date['role']}", "dates"}, "date")
 
 
 def _check_conversion(rep, where, date, conv):

@@ -58,6 +58,12 @@ metric.
 
 Semantic support prints as not scored until a person supplies labels.
 
+`record_precision` counts every record with no gold unit as an error, and no
+gate uses it. A run can record a defensible item the gold omits, so read the
+failure list before treating a low value as a fault in the run. When the
+record is defensible, add an optional unit to a development case. A locked
+case changes only with a new benchmark lock.
+
 ## Release gates
 
 ```

@@ -117,6 +117,11 @@ def build_review_queue(run, doc, disp, snaps):
             if support.get("verdict") == "partial":
                 add("high", rid, name, f"{rid}.{name}: the evidence supports this only in part. {support.get('note', '')}".strip(),
                     "Read the cited turn and its neighbors.", look)
+        for date in record.get("dates") or []:
+            support = date.get("support") or {}
+            if support.get("verdict") == "partial":
+                add("high", rid, f"dates:{date['role']}", f"{rid} {date['role']} date {date['original']!r}: the evidence "
+                    f"supports this only in part. {support.get('note', '')}".strip(), "Read the cited turn and its neighbors.", look)
         if review.get("state") == "conflicting_evidence":
             add("high", rid, ",".join(review.get("fields") or []), f"{rid}: the meeting left conflicting statements. {review.get('note', '')}".strip(),
                 "A decision from the people who disagreed, or the authoritative source.", look)

@@ -88,6 +88,32 @@ class Final(Workspace):
         record["review"] = {"state": "unresolved_field", "fields": ["acceptance"]}
         self.assertEqual(self.codes(), (0, set()))
 
+    def test_review_field_takes_either_spelling(self):
+        record = self.record(self.doc, "A-002")
+        record["fields"]["acceptance"]["support"] = {"verdict": "partial", "note": "The reply is brief."}
+        record["review"] = {"state": "unresolved_field", "fields": ["fields.acceptance"]}
+        self.assertEqual(self.codes(), (0, set()))
+
+    def test_review_field_must_exist(self):
+        self.record(self.doc, "A-002")["review"] = {"state": "unresolved_field", "fields": ["acceptence"]}
+        self.expect("REVIEW")
+
+    def test_partial_date_must_be_routed(self):
+        record = self.record(self.doc, "A-002")
+        role = record["dates"][0]["role"]
+        record["dates"][0]["support"] = {"verdict": "partial", "note": "The week is not stated."}
+        self.expect("PARTIAL_NOT_ROUTED")
+        record["review"] = {"state": "unresolved_field", "fields": [f"dates:{role}"]}
+        self.assertEqual(self.codes(), (0, set()))
+
+    def test_unsupported_date_blocks(self):
+        self.record(self.doc, "A-002")["dates"][0]["support"] = {"verdict": "unsupported"}
+        self.expect("UNSUPPORTED")
+
+    def test_date_risk_needs_a_note(self):
+        self.record(self.doc, "A-002")["dates"][0]["support"] = {"verdict": "supports", "risk": "speculation"}
+        self.expect("RISK_NOTE")
+
     def test_named_risk_needs_a_note(self):
         self.record(self.doc, "A-001")["fields"]["execution"]["support"] = {"verdict": "supports", "risk": "third_party_report"}
         self.expect("RISK_NOTE")
@@ -460,6 +486,57 @@ class Changes(Workspace):
         doc["evidence"]["E1"]["rec"] = "R2"
         codes = {e["code"] for e in V.validate_records(self.run_, doc, "draft").errors}
         self.assertTrue({"SOURCE_MISSING", "SPEAKER_CROSS_RECORDING"} <= codes)
+
+
+class LaterMentions(unittest.TestCase):
+    """The search for later turns that may change a record."""
+
+    SITE = [{"store_id": "9002", "name": "Birch Lane", "as_spoken": "Birch Lane", "match": "verified", "evidence": ["E1"]}]
+
+    def snaps(self, *later):
+        texts = ["First, Birch Lane.", "The kiosk stands shipped.", "The install is set for the fourteenth.",
+                 "The menu import is finished.", "The staff still have to be retrained."] + list(later)
+        order = [f"T{i + 1:04d}" for i in range(len(texts))]
+        return {"R1": {"order": order, "turns": {t: {"text": x, "speaker": "Speaker 1"} for t, x in zip(order, texts)}}}
+
+    def doc(self, sites=None):
+        claims = ["The kiosk stands shipped", "The install is set for the fourteenth", "The menu import is finished",
+                  "The staff still have to be retrained"]
+        evidence = {"E1": {"rec": "R1", "turn": "T0001", "quote": "Birch Lane"}}
+        records = []
+        for i, claim in enumerate(claims):
+            evidence[f"E{i + 2}"] = {"rec": "R1", "turn": f"T{i + 2:04d}", "quote": claim}
+            records.append({"id": f"M-{i + 1:03d}", "type": "milestone", "statement": claim,
+                            "sites": copy.deepcopy(self.SITE if sites is None else sites[i]),
+                            "fields": {"claim": cell(claim, f"E{i + 2}")}})
+        return {"evidence": evidence, "records": records, "changes": []}
+
+    def found(self, doc, snaps):
+        from mxlib.reconcile import later_mentions
+        return {(c["record"], c["turn"]) for c in later_mentions(doc, snaps)}
+
+    def test_a_site_every_record_shares_does_not_flag_alone(self):
+        found = self.found(self.doc(), self.snaps("One more note for Birch Lane, the parking lot is being repaved."))
+        self.assertEqual(found, set())
+
+    def test_shared_site_with_a_date_word_flags(self):
+        found = self.found(self.doc(), self.snaps("Birch Lane is now the eighteenth."))
+        self.assertEqual({turn for _, turn in found}, {"T0006"})
+        self.assertIn(("M-002", "T0006"), found)
+
+    def test_shared_site_with_a_correction_word_flags(self):
+        found = self.found(self.doc(), self.snaps("Actually, hold everything at Birch Lane for now."))
+        self.assertIn(("M-001", "T0006"), found)
+
+    def test_shared_site_with_one_record_term_flags_that_record(self):
+        found = self.found(self.doc(), self.snaps("The Birch Lane install needs a second crew, I hear."))
+        self.assertEqual(found, {("M-002", "T0006")})
+
+    def test_a_site_one_record_names_flags_alone(self):
+        other = [{"store_id": "9003", "name": "Oak Hollow", "as_spoken": "Oak Hollow", "match": "verified", "evidence": ["E1"]}]
+        doc = self.doc(sites=[self.SITE, self.SITE, self.SITE, other])
+        found = self.found(doc, self.snaps("Oak Hollow has a new manager starting in the spring."))
+        self.assertEqual(found, {("M-004", "T0006")})
 
 
 if __name__ == "__main__":

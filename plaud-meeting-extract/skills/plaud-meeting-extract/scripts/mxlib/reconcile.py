@@ -30,6 +30,27 @@ def _stem(token):
     return token[:5] if token.isalpha() and len(token) > 5 else token
 
 
+# Words that mark a correction or a new date in a later turn.
+CHANGE_CUE = re.compile(
+    r"\b(actually|instead|rather|no longer|not anymore|scratch that|correction|wrong|mov(e|ed|ing)|push(ed|ing)?|"
+    r"chang(e|ed|ing)|cancel(s|led|ed)?|reschedul\w*|slip(s|ped)?|delay(s|ed)?|postpon\w*|"
+    r"(mon|tues|wednes|thurs|fri|satur|sun)day|\w*(teenth|tieth|first|third|fourth|fifth|sixth|seventh|eighth|ninth|"
+    r"tenth|eleventh|twelfth)|\d+)\b", re.I)
+
+
+def _strong_terms(record):
+    """Stems of the record's site, owner and date wording."""
+    strong = set()
+    for site in record.get("sites") or []:
+        for part in (site.get("as_spoken"), site.get("name"), site.get("store_id")):
+            strong |= {_stem(t) for t in _tokens(str(part or ""))}
+    owner = (record.get("fields", {}).get("owner") or {}).get("value")
+    strong |= {_stem(t) for t in _tokens(str(owner or ""))}
+    for date in record.get("dates") or []:
+        strong |= {_stem(t) for t in _tokens(date.get("original", ""))}
+    return strong
+
+
 def read_pass(run, name):
     path = run_path(run, "passes", f"{name}.json")
     return read_json(path)
@@ -113,26 +134,25 @@ def later_mentions(doc, snaps, per_record=8):
     for change in doc.get("changes", []):
         changes_by_target.setdefault(change["target"], []).extend(
             change.get("original_evidence", []) + change.get("changing_evidence", []))
+    # A site or owner named by most records cannot tell one record from another.
+    strong_by_id = {r["id"]: _strong_terms(r) for r in doc["records"]}
+    spread = Counter(t for terms in strong_by_id.values() for t in terms)
+    count = len(doc["records"])
+    common = {t for t, n in spread.items() if count >= 4 and n > count / 2}
     out = []
     for record in doc["records"]:
         cited = _turn_keys(doc, record_evidence(record) + changes_by_target.get(record["id"], []))
         if not cited:
             continue
         text = record["statement"]
-        strong = set()
         for cell in record.get("fields", {}).values():
             if isinstance(cell.get("value"), str):
                 text += " " + cell["value"]
             if cell.get("text"):
                 text += " " + cell["text"]
-        for site in record.get("sites") or []:
-            for part in (site.get("as_spoken"), site.get("name"), site.get("store_id")):
-                strong |= {_stem(t) for t in _tokens(str(part or ""))}
-        owner = (record.get("fields", {}).get("owner") or {}).get("value")
-        strong |= {_stem(t) for t in _tokens(str(owner or ""))}
-        for date in record.get("dates") or []:
-            strong |= {_stem(t) for t in _tokens(date.get("original", ""))}
-        terms = {_stem(t) for t in _tokens(text)} | strong
+        shared = strong_by_id[record["id"]] & common
+        strong = strong_by_id[record["id"]] - common
+        terms = ({_stem(t) for t in _tokens(text)} | strong) - common
         terms = {t for t in terms if df[t] <= max(4, total * 0.2)}
         scored = []
         for alias, snap in snaps.items():
@@ -142,9 +162,11 @@ def later_mentions(doc, snaps, per_record=8):
             for index in range(max(positions) + 1, len(snap["order"])):
                 key = (alias, snap["order"][index])
                 hit = terms & turn_tokens[key]
-                if len(hit) >= 2 or (hit & strong and len(turn_tokens[key]) >= 3):
-                    score = sum(1.0 / df[t] for t in hit) + (1.0 if hit & strong else 0)
-                    scored.append((score, key, sorted(hit)))
+                weak = shared & turn_tokens[key]
+                cue = bool(weak) and bool(CHANGE_CUE.search(snap["turns"][key[1]]["text"]))
+                if len(hit) >= 2 or (hit & strong and len(turn_tokens[key]) >= 3) or (hit and weak) or cue:
+                    score = sum(1.0 / df[t] for t in hit) + (1.0 if hit & strong else 0) + (0.25 if weak else 0)
+                    scored.append((score, key, sorted(hit | weak)))
         for score, (alias, turn_id), hit in sorted(scored, key=lambda s: -s[0])[:per_record]:
             turn = snaps[alias]["turns"][turn_id]
             out.append({"id": f"LM:{record['id']}:{alias}:{turn_id}", "record": record["id"], "rec": alias,

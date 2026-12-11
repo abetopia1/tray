@@ -87,6 +87,11 @@ deliverable carry the owner, the date and the acceptance.
 that share its terms. It does this for every record type. Each hit is a
 candidate in `review_items.json` with an id such as `LM:A-002:R1:T0041`.
 
+A site or owner named by most records cannot single one record out. Such a
+name makes a candidate only beside another shared term, a date word or a
+correction word such as "actually" or "moved". The search finds shared words
+and nothing else, so read the turns after each record yourself as well.
+
 Rule on each one in `dispositions.later_mentions`.
 
 | `verdict` | Meaning |
