@@ -1,0 +1,7 @@
+{
+  "name": "compound",
+  "version": "0.1.0",
+  "description": "An audit, retro, second-opinion and fan-out loop that makes each session leave the next one better off.",
+  "author": { "name": "abetopia1" },
+  "repository": "https://github.com/abetopia1/tray"
+}
