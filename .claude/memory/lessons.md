@@ -81,3 +81,9 @@ Rules this repo has already paid for. The auditor runs each one as a check. The 
 - Why: git obeys the nested directory's config, and a `core.fsmonitor` command set there ran during the Stop hook (audit of 2026-12-21, second pass)
 - Seen: 1
 - Enforced by: `compound/tests/test_audit_state.py`
+
+## L-014 Test a blocking guard against ordinary input
+- When: a pattern check can stop a run
+- Do: add tests for what must pass as well as what must be caught, using ordinary code such as kebab-case names, ids and encoded blobs
+- Why: a credential pattern widened to close gaps then blocked sends on names like `task-1234-Add-user-export-endpoint` (audit of 2026-12-21, third pass)
+- Seen: 1

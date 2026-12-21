@@ -184,10 +184,33 @@ class SecondOpinionTest(unittest.TestCase):
             self.assertEqual(result.returncode, 4, text[:12])
             self.assertEqual(FakeOpenAI.requests, [])
 
-    def test_kebab_case_names_are_not_credentials(self):
-        self.write("style.css", ".mask-image-something-long-enough-here { }\n.task-list-item-container-wrapper-inner { }\n")
+    def test_ordinary_names_are_not_credentials(self):
+        ordinary = [
+            ".mask-image-something-long-enough-here { }",
+            ".task-list-item-container-wrapper-inner { }",
+            "task-1234-Add-user-export-endpoint",
+            "risk-assessment-matrix-2024-Q3-final.md",
+            'data-testid="task-row-42-Edit-button-primary"',
+            "--sk-color-primary-background-hover-state: red;",
+            "task-550e8400e29b41d4a716446655440000",
+            "disk-by_uuid_some_long_snake_case_identifier",
+        ]
+        self.write("ordinary.txt", "\n".join(ordinary) + "\n")
         result = self.run_script("--request", "x")
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_key_shapes(self):
+        shapes = [
+            "sk-" + "a1b2c3d4" * 6,
+            "sk-proj-" + "Ab1_" * 3 + "Zx9Qw8Er7Ty6Ui5Op4As3" + "-Df2",
+            "sk-ant-api03-" + "Qw8Er7Ty6Ui5Op4As3Df2Gh1" + "_-x",
+        ]
+        for text in shapes:
+            FakeOpenAI.requests = []
+            self.write("edge.txt", 'KEY = "%s"\n' % text)
+            result = self.run_script("--request", "x")
+            self.assertEqual(result.returncode, 4, text[:10])
+            self.assertEqual(FakeOpenAI.requests, [])
 
     def test_nested_repo_is_held_back(self):
         nested = os.path.join(self.repo, "vendor")

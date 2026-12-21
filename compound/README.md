@@ -66,7 +66,7 @@ The gate measures the change set, which is every tracked and untracked change be
 
 The stamp hashes working tree content and the executable bit, so an audit done before a commit still counts after it. Edits under `.claude/memory/` do not move the fingerprint.
 
-The gate never runs git inside a nested repository or a submodule, because git executes commands that such a directory's own config names. An untracked nested repository counts as one line, and edits inside it do not move the fingerprint. A submodule moves the fingerprint only when its commit pointer changes.
+The gate never runs git inside a nested repository or a submodule, because git executes commands that such a directory's own config names. An untracked nested repository counts as one line, and edits inside it do not move the fingerprint. A submodule moves the fingerprint only when its commit pointer changes. Adding a nested repository to the index also moves it.
 
 The base ref is the merge base with the default branch. The gate reads `COMPOUND_BASE`, then `CLAUDE_CODE_BASE_REF`, then `origin/HEAD`, `origin/main` and `origin/master`. When none resolves it falls back to `HEAD`, which limits the change set to uncommitted work.
 

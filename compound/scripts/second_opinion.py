@@ -36,14 +36,23 @@ SECRET_FILES = [
 ]
 SECRET_FILE_ALLOW = ["*.example", "*.sample", "*.template"]
 
-# Each pattern avoids a leading \b, which fails after "_" or a digit. The sk- pattern
-# matches after a non-letter, or anywhere when the tail mixes digits and capitals,
-# so kebab-case names such as "mask-image-..." pass.
+# Each pattern avoids a leading \b, which fails after "_" or a digit.
+#
+# An sk- key needs a run of 20 letters and digits in its tail, which kebab-case
+# names such as "task-1234-add-user-export" never have. Straight after a letter
+# or digit, as in "task-<hex id>", the run must also mix digits and both cases.
+SK_KEY = r"""
+    (?<![A-Za-z0-9]) sk- (?=[A-Za-z0-9_-]*[A-Za-z0-9]{20}) [A-Za-z0-9_-]{24,}
+  |
+    sk-
+    (?=[A-Za-z0-9_-]*?
+       (?=[A-Za-z0-9]{0,19}[0-9]) (?=[A-Za-z0-9]{0,19}[A-Z]) (?=[A-Za-z0-9]{0,19}[a-z])
+       [A-Za-z0-9]{20})
+    [A-Za-z0-9_-]{24,}
+"""
+
 SECRET_PATTERNS = {
-    "OpenAI-style key": re.compile(
-        r"(?<![A-Za-z])sk-[A-Za-z0-9_-]{24,}"
-        r"|sk-(?=[A-Za-z0-9_-]*[0-9])(?=[A-Za-z0-9_-]*[A-Z])[A-Za-z0-9_-]{24,}"
-    ),
+    "OpenAI-style key": re.compile(SK_KEY, re.VERBOSE),
     "AWS access key": re.compile(r"(?<![A-Z0-9])A[KS]IA[0-9A-Z]{16}(?![A-Z0-9])"),
     "GitHub token": re.compile(r"(?<![A-Za-z0-9])(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,})"),
     "Slack token": re.compile(r"(?<![A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{10,}"),
