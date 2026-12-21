@@ -1,0 +1,14 @@
+{
+  "name": "tray",
+  "description": "Claude Code plugins kept in the tray repo.",
+  "owner": {
+    "name": "abetopia1"
+  },
+  "plugins": [
+    {
+      "name": "compound",
+      "source": "./compound",
+      "description": "An audit, retro, second-opinion and fan-out loop that makes each session leave the next one better off."
+    }
+  ]
+}
