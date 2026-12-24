@@ -1,0 +1,2 @@
+#!/bin/sh
+printf 'Currently in use:\n displaysleep         5\n sleep                10 (sleep prevented by powerd)\n'

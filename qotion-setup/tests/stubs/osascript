@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stand-in for macOS notifications. The last argument is the message.
+for message; do :; done
+printf '%s\n' "$message" >> "$STUB_STATE/notifications.log"
