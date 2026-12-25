@@ -1,0 +1,23 @@
+#!/bin/sh
+# Stand-in for the Tailscale CLI. Keeps its serve settings in $STUB_STATE/serve.json, in Tailscale's own JSON shape.
+set -eu
+state="$STUB_STATE/serve.json"
+host="mac.example-tailnet.ts.net"
+printf '%s\n' "$*" >> "$STUB_STATE/tailscale.log"
+case "$*" in
+  "status --json --peers=false")
+    printf '{"BackendState":"%s","CertDomains":["%s"],"Self":{"DNSName":"%s."}}\n' "${STUB_TS_STATE:-Running}" "$host" "$host" ;;
+  "serve status --json")
+    if [ -f "$state" ]; then cat "$state"; else echo '{}'; fi ;;
+  "serve --bg --https="*)
+    port="${3#--https=}"
+    [ -f "$state" ] || echo '{}' > "$state"
+    jq --arg p "$port" --arg h "$host:$port" --arg t "$4" \
+      '.TCP[$p] = {HTTPS: true} | .Web[$h].Handlers["/"] = {Proxy: $t}' "$state" > "$state.new"
+    mv "$state.new" "$state" ;;
+  "serve --https="*" off")
+    port="${2#--https=}"
+    jq --arg p "$port" --arg h "$host:$port" 'del(.TCP[$p]) | del(.Web[$h])' "$state" > "$state.new"
+    mv "$state.new" "$state" ;;
+  *) echo "stub: unexpected tailscale $*" >&2; exit 64 ;;
+esac

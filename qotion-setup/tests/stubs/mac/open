@@ -1,0 +1,4 @@
+#!/bin/sh
+# Opening Docker makes the docker stand-in answer again.
+printf '%s\n' "$*" >> "$STUB_STATE/open.log"
+rm -f "$STUB_STATE/docker.closed"

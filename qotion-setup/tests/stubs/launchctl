@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stand-in for launchd. The first bootstrap fails once, as macOS does when a job was only just removed.
+case "$1" in
+  bootstrap)
+    if [ ! -f "$STUB_STATE/launchd.busy-once" ]; then touch "$STUB_STATE/launchd.busy-once"; exit 5; fi
+    printf '%s\n' "$*" >> "$STUB_STATE/launchctl.log"
+    touch "$STUB_STATE/launchd.loaded" ;;
+  bootout) [ -f "$STUB_STATE/launchd.loaded" ] || exit 3; rm "$STUB_STATE/launchd.loaded" ;;
+  print) [ -f "$STUB_STATE/launchd.loaded" ] || exit 113 ;;
+  kickstart) printf '%s\n' "$*" >> "$STUB_STATE/launchctl.log"; printf 'ok first-run\n' > "$HOME/qotion/backups/last-run" ;;
+  *) echo "stub: unexpected launchctl $*" >&2; exit 64 ;;
+esac

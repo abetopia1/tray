@@ -1,0 +1,4 @@
+#!/bin/sh
+# Passes everything to the real Docker unless it is "closed".
+if [ -f "$STUB_STATE/docker.closed" ]; then echo "Cannot connect to the Docker daemon" >&2; exit 1; fi
+exec "$STUB_DOCKER" "$@"

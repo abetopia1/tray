@@ -1,0 +1,36 @@
+#!/bin/sh
+# One command for everything: ~/qotion/qotion <action>
+set -eu
+QOTION_HOME="${QOTION_HOME:-$(cd "$(dirname "$0")" && pwd)}"
+export QOTION_HOME
+# shellcheck source=bin/lib.sh
+. "$QOTION_HOME/bin/lib.sh"
+
+usage() {
+  cat <<MSG
+usage: qotion <action>
+
+  open       open Qotion in the browser
+  check      test every part and print pass or fail
+  connect    connect Claude Code, Claude Desktop and Hermes
+  starter    build the starter workspace
+  backup     back up now
+  restore    go back to a backup
+  upgrade    move to a newer release
+  lock       close sign-ups to everyone you have not invited
+  start, stop, logs
+  undo       remove the setup and keep your data
+MSG
+}
+
+action="${1:-help}"
+[ $# -eq 0 ] || shift
+case "$action" in
+  check|connect|starter|backup|restore|upgrade|lock|undo) exec sh "$QOTION_HOME/bin/$action.sh" "$@" ;;
+  open) if is_mac; then open "$(app_url)"; else app_url; fi ;;
+  start) need_docker; dc up -d --wait; app_url ;;
+  stop) need_docker 0; dc stop ;;
+  logs) need_docker 0; dc logs --tail 100 -f app ;;
+  help|-h|--help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac
