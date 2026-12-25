@@ -65,4 +65,6 @@ A finished Google sign-in was not recorded, because that needs a real client.
 | Compose file | checked against the SHA-256 in `release.conf`, and identical to the one in the source tag |
 | Container | read-only, no extra privileges, listens on this Mac only |
 
-The published image was not compared byte for byte with an image built from the source.
+The published image was compared, file by file, with one built from the same source tag. All 27,000 files
+match except a build date, an 8-character build label, and the web file names that follow from that label.
+One package manager state file was not readable, so it was not compared.
